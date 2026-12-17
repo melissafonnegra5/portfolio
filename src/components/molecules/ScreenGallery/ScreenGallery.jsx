@@ -1,13 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import PhoneFrame from '@/components/atoms/PhoneFrame';
 import { fill } from '@/lib/fill';
 import styles from './ScreenGallery.module.scss';
-
-// Every screenshot in public/projects has this intrinsic size
-const SCREEN_WIDTH = 780;
-const SCREEN_HEIGHT = 1688;
 
 /**
  * Screenshots of an app behind a login: a swipeable strip of phone screens
@@ -48,16 +44,7 @@ export default function ScreenGallery({ title, screens, labels }) {
         {screens.map((s, i) => (
           <li key={s.src} className={styles.item}>
             <button type="button" className={styles.thumb} onClick={() => open(i)}>
-              <span className={styles.phone}>
-                <Image
-                  src={s.src}
-                  alt=""
-                  width={SCREEN_WIDTH}
-                  height={SCREEN_HEIGHT}
-                  sizes="180px"
-                  className={styles.image}
-                />
-              </span>
+              <PhoneFrame src={s.src} alt="" sizes="180px" className={styles.phone} />
               <span className={styles.caption}>{s.caption}</span>
               <span className="sr-only">{labels.open}</span>
             </button>
@@ -96,17 +83,14 @@ export default function ScreenGallery({ title, screens, labels }) {
             >
               <span aria-hidden="true">←</span>
             </button>
-            <span className={`${styles.phone} ${styles.large}`}>
-              <Image
-                key={screen.src}
-                src={screen.src}
-                alt={screen.alt}
-                width={SCREEN_WIDTH}
-                height={SCREEN_HEIGHT}
-                sizes="(max-width: 600px) 70vw, 340px"
-                className={styles.image}
-              />
-            </span>
+            <PhoneFrame
+              key={screen.src}
+              src={screen.src}
+              alt={screen.alt}
+              sizes="(max-width: 600px) 70vw, 340px"
+              size="large"
+              className={styles.large}
+            />
             <button
               type="button"
               className={styles.arrow}

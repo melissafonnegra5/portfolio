@@ -1,0 +1,155 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.prose {
+  max-width: $measure;
+}
+
+.paragraph {
+  font-size: $text-md;
+  line-height: 1.55;
+
+  & + & {
+    margin-top: $space-4;
+  }
+}
+
+// Short dash markers in the selection color, as in the timeline highlights
+.list {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-5;
+
+  li {
+    position: relative;
+    padding-left: $space-5;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 8px;
+      height: 1.5px;
+      background: var(--marker, #{$select});
+    }
+  }
+
+  .paragraph + & {
+    margin-top: $space-5;
+  }
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-6;
+
+  @include down($bp-md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.column {
+  padding: $space-6;
+  background: $surface;
+  border-top: 3px solid $select;
+  border-radius: $radius;
+
+  @include contrast {
+    outline: 1.5px solid $ink;
+  }
+}
+
+.against {
+  --marker: #{$redline};
+  border-top-color: $redline;
+}
+
+.columnTitle {
+  font-size: $text-md;
+  font-weight: 700;
+  margin-bottom: $space-5;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $space-6 $space-5;
+
+  @include down($bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include down($bp-sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-5;
+  }
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: $space-8;
+  align-items: center;
+
+  @include down($bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-7;
+  }
+}
+
+.phoneRow {
+  display: flex;
+  justify-content: center;
+  gap: $space-5;
+}
+
+.phone {
+  width: min(240px, 44%);
+}
+
+.timeline {
+  max-width: $measure;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-5;
+  margin-bottom: $space-6;
+
+  @include down($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// A number with its label, like a measurement in Dev Mode
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: $space-1;
+  padding: $space-5;
+  background: $surface;
+  border-radius: $radius;
+
+  @include contrast {
+    outline: 1.5px solid $ink;
+  }
+}
+
+.statValue {
+  font-size: $text-2xl;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.statLabel {
+  font-size: $text-sm;
+  color: $ink-muted;
+}

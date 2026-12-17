@@ -1,0 +1,27 @@
+@use 'tokens' as *;
+
+.timeline {
+  position: relative;
+
+  // Timeline rail
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    bottom: 0;
+    width: 1.5px;
+  }
+
+  &::before {
+    background: $line;
+  }
+
+  // Filled part of the rail; --progress comes from the scroll effect below
+  &::after {
+    background: $select;
+    transform-origin: top;
+    transform: scaleY(var(--progress, 1));
+  }
+}

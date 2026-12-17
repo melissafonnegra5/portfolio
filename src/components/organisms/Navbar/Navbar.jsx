@@ -21,9 +21,13 @@ const syncThemeColor = () => {
  *   ids: Record<string, string>,
  *   ui: Record<string, any>,
  *   targetIds: Record<string, string>,
+ *   base?: string,
+ *   switchHref?: string,
  * }} props
+ * `base` is the home page path when the navbar is on another page, so its
+ * links point to the home sections; `switchHref` replaces the language link.
  */
-export default function Navbar({ links, ids, ui, targetIds }) {
+export default function Navbar({ links, ids, ui, targetIds, base = '', switchHref }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
 
@@ -31,6 +35,7 @@ export default function Navbar({ links, ids, ui, targetIds }) {
   // of the screen. At the very bottom the last section wins: on tall screens
   // the footer can never scroll that high.
   useEffect(() => {
+    if (base) return undefined;
     const sections = links.map((link) => document.getElementById(ids[link.id])).filter(Boolean);
     let frame = 0;
     const update = () => {
@@ -53,7 +58,7 @@ export default function Navbar({ links, ids, ui, targetIds }) {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [links, ids]);
+  }, [links, ids, base]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -71,7 +76,7 @@ export default function Navbar({ links, ids, ui, targetIds }) {
   return (
     <header className={styles.header} data-component="organisms/Navbar">
       <div className={`container ${styles.bar}`}>
-        <Logo href={`#${ids.home}`} label={ui.logo} />
+        <Logo href={base || `#${ids.home}`} label={ui.logo} />
 
         <nav aria-label={ui.mainNav} className={styles.nav}>
           <ul id="menu-principal" className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
@@ -81,7 +86,7 @@ export default function Navbar({ links, ids, ui, targetIds }) {
               return (
                 <li key={link.id}>
                   <a
-                    href={`#${id}`}
+                    href={`${base}#${id}`}
                     className={styles.link}
                     aria-current={isActive ? 'true' : undefined}
                     onClick={() => setMenuOpen(false)}
@@ -95,7 +100,12 @@ export default function Navbar({ links, ids, ui, targetIds }) {
         </nav>
 
         <div className={styles.actions}>
-          <LangSwitch {...ui.switchLang} ids={ids} targetIds={targetIds} />
+          <LangSwitch
+            {...ui.switchLang}
+            href={switchHref ?? ui.switchLang.href}
+            ids={ids}
+            targetIds={targetIds}
+          />
           <PreferenceToggle
             name="theme"
             on="dark"

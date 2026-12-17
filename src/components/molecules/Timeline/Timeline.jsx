@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import styles from './Timeline.module.scss';
 
 /**
  * Timeline list whose rail fills up to the middle of the screen as you
@@ -9,7 +10,7 @@ import { useEffect, useRef } from 'react';
  * Without JavaScript (or with reduced motion) everything shows as reached.
  * @param {{ className?: string, children: React.ReactNode }} props
  */
-export default function Timeline({ className, children }) {
+export default function Timeline({ className = '', children }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -47,7 +48,11 @@ export default function Timeline({ className, children }) {
   }, []);
 
   return (
-    <ol ref={ref} className={className} data-component="molecules/Timeline">
+    <ol
+      ref={ref}
+      className={`${styles.timeline} ${className}`}
+      data-component="molecules/Timeline"
+    >
       {children}
     </ol>
   );

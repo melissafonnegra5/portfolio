@@ -1,0 +1,101 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.hero {
+  padding-block: $space-7 $space-8;
+
+  @include down($bp-md) {
+    padding-block: $space-6 $space-7;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: $space-8;
+  align-items: center;
+
+  @include down($bp-lg) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-7;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 44px;
+  margin-bottom: $space-5;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+
+  @include hover {
+    color: $select;
+  }
+}
+
+// Like a Figma page label: small, monospaced, in the selection color
+.eyebrow {
+  font-family: $font-mono;
+  font-size: $text-sm;
+  color: $select;
+  margin-bottom: $space-3;
+}
+
+.title {
+  font-size: $text-hero;
+  font-weight: 800;
+  font-variation-settings: 'wdth' 78;
+  line-height: $leading-tight;
+  letter-spacing: -0.03em;
+  margin-bottom: $space-5;
+}
+
+.lead {
+  max-width: $measure;
+  font-size: $text-md;
+  line-height: 1.5;
+  margin-bottom: $space-7;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-5;
+
+  @include down($bp-sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// FigJam notes stuck at slightly different angles, as in About
+.fact {
+  transform: rotate(var(--tilt, 0deg));
+
+  &:nth-child(1) { --tilt: -1.5deg; }
+  &:nth-child(2) { --tilt: 1deg; }
+  &:nth-child(3) { --tilt: 1deg; }
+  &:nth-child(4) { --tilt: -1deg; }
+
+  dt {
+    font-weight: 700;
+  }
+}
+
+// Two phones, the second a little lower, like a shot of both themes
+.cover {
+  display: flex;
+  justify-content: center;
+  gap: $space-5;
+}
+
+.phone {
+  width: min(260px, 44%);
+
+  &:nth-child(2) {
+    margin-top: $space-8;
+  }
+}

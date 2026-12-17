@@ -9,14 +9,16 @@ import styles from './ProjectCard.module.scss';
  * @param {{
  *   project: { slug: string, title: string, description: string,
  *     tags: string[], github: string | null, demo: string | null, status: string | null,
+ *     caseStudy: string | null,
  *     screens?: { src: string, alt: string, caption: string }[] },
  *   labels: { site: string, siteSr: string, code: string, codeSr: string, tags: string,
+ *     caseStudy: string, caseStudySr: string,
  *     gallery: Record<string, string> },
  *   className?: string,
  * }} props
  */
 export default function ProjectCard({ project, labels, className = '' }) {
-  const { slug, title, description, tags, github, demo, status, screens } = project;
+  const { slug, title, description, tags, github, demo, status, screens, caseStudy } = project;
   const hasScreens = Boolean(screens?.length);
 
   return (
@@ -33,8 +35,15 @@ export default function ProjectCard({ project, labels, className = '' }) {
               <Tag key={tag}>{tag}</Tag>
             ))}
           </ul>
-          {(github || demo) && (
+          {(caseStudy || github || demo) && (
             <div className={styles.links}>
+              {caseStudy && (
+                <a href={caseStudy} className={styles.link}>
+                  {labels.caseStudy}
+                  <span className="sr-only">{fill(labels.caseStudySr, { title })}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
               {demo && (
                 <a href={demo} target="_blank" rel="noopener noreferrer" className={styles.link}>
                   <Icon name="external" size={16} />

@@ -10,6 +10,8 @@ import styles from './Logo.module.scss';
  */
 export default function Logo({ href, label }) {
   const onClick = (event) => {
+    // Only the in-page link scrolls; on other pages it navigates home
+    if (!href.startsWith('#')) return;
     event.preventDefault();
     scrollToTop();
     // Drop the hash so the URL matches the top of the page

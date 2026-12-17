@@ -2,11 +2,12 @@ import styles from './TimelineItem.module.scss';
 
 /**
  * @param {{
- *   item: { kind: 'work' | 'study', role: string, place: string, period: string,
+ *   item: { kind: 'work' | 'study', role: string, place?: string, period: string,
  *     summary: string, highlights: string[] },
+ *   headingLevel?: 'h3' | 'h4',
  * }} props
  */
-export default function TimelineItem({ item }) {
+export default function TimelineItem({ item, headingLevel: Heading = 'h4' }) {
   const isWork = item.kind === 'work';
 
   return (
@@ -16,8 +17,8 @@ export default function TimelineItem({ item }) {
     >
       <span className={styles.marker} aria-hidden="true" data-marker />
       <p className={styles.period}>{item.period}</p>
-      <h4 className={styles.role}>{item.role}</h4>
-      <p className={styles.place}>{item.place}</p>
+      <Heading className={styles.role}>{item.role}</Heading>
+      {item.place && <p className={styles.place}>{item.place}</p>}
       <p className={styles.summary}>{item.summary}</p>
       {item.highlights.length > 0 && (
         <ul className={styles.highlights}>

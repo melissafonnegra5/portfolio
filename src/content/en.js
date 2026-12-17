@@ -215,6 +215,8 @@ const en = {
       code: 'View code',
       codeSr: ' for {title} on GitHub (opens in a new tab)',
       tags: '{title} technologies',
+      caseStudy: 'Read the case study',
+      caseStudySr: ' for {title}',
       gallery: {
         label: '{title} screenshots',
         open: ': enlarge screenshot',
@@ -227,6 +229,7 @@ const en = {
     personal: [
       {
         slug: 'melibar',
+        caseStudy: '/en/projects/melibar',
         title: 'Melibar',
         description:
           'A web app I designed and built to run my small liquor business, replacing a spreadsheet full of errors. I log a sale from my phone in seconds; stock, average cost and profit are calculated automatically, and the app suggests prices by category. It also tracks customer tabs, orders, monthly metrics and Excel backups. It sits behind a login, so these screenshots use sample data. The interface is in Spanish.',
@@ -284,6 +287,7 @@ const en = {
       },
       {
         slug: 'portfolio',
+        caseStudy: null,
         title: 'Portfolio',
         description:
           'My portfolio, designed and built by me with Next.js, SASS and Atomic Design. Bilingual, accessible and SEO-ready. Turn on “Inspect” to see how each component is built.',
@@ -294,6 +298,7 @@ const en = {
       },
       {
         slug: 'retazos-negros',
+        caseStudy: null,
         title: 'Retazos Negros',
         description:
           'My bilingual personal blog (Spanish and English), with per-language routes, technical SEO, structured data, RSS and a newsletter sign-up.',
@@ -333,6 +338,240 @@ const en = {
       { name: 'Rappi', type: 'Website (About)', sector: 'corporativo' },
       { name: 'Navegg', type: 'Website', sector: 'corporativo', url: 'https://www.navegg.com/br' },
     ],
+  },
+
+  caseStudies: {
+    melibar: {
+      path: '/en/projects/melibar',
+      meta: {
+        title: 'Melibar · Case study | Melissa Fonnegra',
+        description:
+          'How I designed and built Melibar, the app I use to track inventory, sales and customer tabs for my small liquor business: from an error-prone spreadsheet to a PWA with Next.js and Supabase.',
+      },
+      back: 'Back to projects',
+      eyebrow: 'Case study · Personal project',
+      title: 'Melibar',
+      lead:
+        'The web app I use to run my small liquor business. It replaced a spreadsheet that was already giving wrong numbers, and today I use it every day on my phone to log purchases, sales and orders.',
+      factsLabel: 'Project facts',
+      facts: [
+        {
+          term: 'My role',
+          detail: 'Product, design and development, end to end.',
+        },
+        {
+          term: 'Timeline',
+          detail: 'Three weeks, between November and December 2026.',
+        },
+        {
+          term: 'Stack',
+          detail: 'Next.js, React, SASS, Supabase (PostgreSQL) and Vercel.',
+        },
+        {
+          term: 'Status',
+          detail: 'In daily use, installed as an app on my iPhone.',
+        },
+      ],
+      cover: [
+        {
+          src: '/projects/melibar/home-dark.webp',
+          alt:
+            'Melibar home screen in the dark theme: sale and purchase buttons, monthly sales and order and stock alerts.',
+        },
+        {
+          src: '/projects/melibar/home.webp',
+          alt: 'The same home screen in the cream light theme.',
+        },
+      ],
+      sections: [
+        {
+          key: 'problem',
+          id: 'problem',
+          title: 'The problem',
+          type: 'text',
+          paragraphs: [
+            'I tracked inventory in a spreadsheet with sheets for stock, movements, purchases and a summary. It worked, but over time errors started to skew the numbers:',
+          ],
+          list: [
+            'Total sales were added twice in one cell.',
+            'The inventory value ignored products added later.',
+            'Adding a product meant editing three sheets and copying formulas.',
+            'With no dropdowns, variants slipped in, like “Transferencia ” with a trailing space.',
+            'There was no way to see who owed me money.',
+          ],
+        },
+        {
+          key: 'goals',
+          id: 'goals',
+          title: 'What it had to do',
+          type: 'compare',
+          columns: [
+            {
+              title: 'Goals',
+              items: [
+                'Log a sale from my phone in under 15 seconds.',
+                'Create a product on a single screen, with suggested prices.',
+                'Stock, average cost and profit always calculated and always right.',
+                'Monthly metrics that can be compared.',
+                'See and settle customer tabs.',
+              ],
+            },
+            {
+              title: 'It would be a failure if…',
+              items: [
+                'Logging a sale took longer than typing a row in the spreadsheet.',
+                'The numbers didn’t match what I know I have.',
+                'Data got lost.',
+                'Someone else could see my data.',
+              ],
+            },
+          ],
+        },
+        {
+          key: 'decisions',
+          id: 'decisions',
+          title: 'Key decisions',
+          type: 'notes',
+          lead:
+            'For each decision I compared options and kept the simplest one that met the goals.',
+          items: [
+            {
+              title: 'Next.js and Supabase',
+              text:
+                'I compared Firebase and an app on top of Google Sheets. I chose Supabase because a relational database makes monthly sums and average cost natural, and its free plan is enough.',
+            },
+            {
+              title: 'Calculate, don’t store',
+              text:
+                'Stock, cost and profit are never stored: they’re calculated from the movements. If I fix an old purchase, the profit of later sales updates on its own.',
+            },
+            {
+              title: 'One sale, one product',
+              text:
+                'I almost always sell a single product. When there are several, I log them separately, which keeps the form short and fast.',
+            },
+            {
+              title: 'Suggested prices',
+              text:
+                'Each category has a minimum, recommended and maximum markup. Once I type the cost, the app suggests all three prices rounded to the thousand, and I can edit them.',
+            },
+            {
+              title: 'Row-level security',
+              text:
+                'Every table has Row Level Security policies: the database only returns and accepts the signed-in user’s data.',
+            },
+            {
+              title: 'Installable, not an app store app',
+              text:
+                'It’s a PWA: it installs on the iPhone home screen without the App Store and updates with every deployment.',
+            },
+          ],
+        },
+        {
+          key: 'brand',
+          id: 'brand',
+          title: 'An interface with identity',
+          type: 'phones',
+          paragraphs: [
+            'I wanted the app to feel like mine, not like a generic inventory tool. I started from the brand’s logo, a minimalist black-and-white seal, to define the palette, typography and icon.',
+            'The dark theme, “Reserva oculta”, is the main one, and the cream light theme follows the iPhone setting. I applied it by changing the design tokens, without redesigning screens, so the way it works stayed the same.',
+          ],
+          images: [
+            {
+              src: '/projects/melibar/login-dark.webp',
+              alt:
+                'Sign-in screen in the dark theme, with the brand seal in cream on a near-black background.',
+            },
+            {
+              src: '/projects/melibar/sale-dark.webp',
+              alt:
+                'New sale form in the dark theme, with the recommended price and payment method selected.',
+            },
+          ],
+        },
+        {
+          key: 'process',
+          id: 'process',
+          title: 'How I built it',
+          type: 'timeline',
+          lead:
+            'I worked with Claude Code, an AI coding assistant. I defined the problem, made the decisions and reviewed every delivery; the AI helped me write specs, plans and code, always with tests.',
+          items: [
+            {
+              period: 'November 24',
+              role: 'Spec and plan',
+              summary:
+                'I wrote down what the app had to do, what it shouldn’t, and how to tell whether it worked. That became a 17-step plan.',
+            },
+            {
+              period: 'November – December',
+              role: 'Test-driven build',
+              summary:
+                'Every calculation rule was written as a test first. A script loaded the spreadsheet data, and the app had to reproduce its control totals.',
+            },
+            {
+              period: 'December 7',
+              role: 'Brand style',
+              summary:
+                'Palette, typography, seal and icon based on the logo, with dark and light themes.',
+            },
+            {
+              period: 'December 16',
+              role: 'Real use and fixes',
+              summary:
+                'After using it on my iPhone I listed what got in the way: typing quantities by hand, seeing only in-stock products when selling, suppliers in a list and a more readable Excel backup.',
+            },
+          ],
+        },
+        {
+          key: 'quality',
+          id: 'quality',
+          title: 'Quality',
+          type: 'stats',
+          stats: [
+            {
+              value: '162',
+              label: 'automated tests',
+            },
+            {
+              value: '50',
+              label: 'commits',
+            },
+            {
+              value: '3',
+              label: 'weeks',
+            },
+            {
+              value: '$0',
+              label: 'in services',
+            },
+          ],
+          paragraphs: [
+            'Tests cover the calculation rules, the forms and the import. Before using it, I compared the app’s totals with the spreadsheet’s to confirm they matched, and the Excel export works as my backup.',
+          ],
+        },
+        {
+          key: 'tour',
+          id: 'tour',
+          title: 'A tour of the app',
+          type: 'gallery',
+          lead:
+            'The screenshots use sample data: the real data is private. The interface is in Spanish.',
+        },
+        {
+          key: 'next',
+          id: 'whats-next',
+          title: 'What’s next',
+          type: 'text',
+          paragraphs: [],
+          list: [
+            'Customers with addresses, to organize deliveries.',
+            'A shopping list built from the orders.',
+            'Someday, an online store on top of the same inventory.',
+          ],
+        },
+      ],
+    },
   },
 
   experience: {

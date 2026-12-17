@@ -215,6 +215,8 @@ const es = {
       code: 'Ver código',
       codeSr: ' de {title} en GitHub (se abre en una pestaña nueva)',
       tags: 'Tecnologías de {title}',
+      caseStudy: 'Ver caso de estudio',
+      caseStudySr: ' de {title}',
       gallery: {
         label: 'Capturas de {title}',
         open: ': ampliar captura',
@@ -227,6 +229,7 @@ const es = {
     personal: [
       {
         slug: 'melibar',
+        caseStudy: '/proyectos/melibar',
         title: 'Melibar',
         description:
           'App web que diseñé y desarrollé para llevar mi emprendimiento de licores, en reemplazo de un Excel con errores. Registro una venta en segundos desde el celular; el stock, el costo promedio y la ganancia se calculan solos, y la app sugiere precios por categoría. También lleva fiados, encargos, métricas por mes y respaldo en Excel. Como tiene login, estas capturas usan datos de ejemplo.',
@@ -284,6 +287,7 @@ const es = {
       },
       {
         slug: 'portfolio',
+        caseStudy: null,
         title: 'Portfolio',
         description:
           'Mi portafolio, diseñado y desarrollado por mí con Next.js, SASS y Atomic Design. Bilingüe, accesible y con SEO técnico. Con el modo “Inspeccionar” puedes ver cómo está construido cada componente.',
@@ -294,6 +298,7 @@ const es = {
       },
       {
         slug: 'retazos-negros',
+        caseStudy: null,
         title: 'Retazos Negros',
         description:
           'Mi blog personal bilingüe (español e inglés), con rutas por idioma, SEO técnico, datos estructurados, RSS y suscripción al newsletter.',
@@ -333,6 +338,239 @@ const es = {
       { name: 'Rappi', type: 'Portal web (About)', sector: 'corporativo' },
       { name: 'Navegg', type: 'Portal web', sector: 'corporativo', url: 'https://www.navegg.com/br' },
     ],
+  },
+
+  caseStudies: {
+    melibar: {
+      path: '/proyectos/melibar',
+      meta: {
+        title: 'Melibar · Caso de estudio | Melissa Fonnegra',
+        description:
+          'Cómo diseñé y construí Melibar, la app con la que llevo el inventario, las ventas y los fiados de mi emprendimiento de licores: de un Excel con errores a una PWA con Next.js y Supabase.',
+      },
+      back: 'Volver a proyectos',
+      eyebrow: 'Caso de estudio · Proyecto personal',
+      title: 'Melibar',
+      lead:
+        'La app web con la que llevo mi emprendimiento de licores. Reemplazó un Excel que ya daba números equivocados, y hoy la uso todos los días desde el celular para registrar compras, ventas y encargos.',
+      factsLabel: 'Datos del proyecto',
+      facts: [
+        {
+          term: 'Mi rol',
+          detail: 'Producto, diseño y desarrollo, de principio a fin.',
+        },
+        {
+          term: 'Tiempo',
+          detail: 'Tres semanas, entre noviembre y diciembre de 2026.',
+        },
+        {
+          term: 'Stack',
+          detail: 'Next.js, React, SASS, Supabase (PostgreSQL) y Vercel.',
+        },
+        {
+          term: 'Estado',
+          detail: 'En uso diario, instalada como app en mi iPhone.',
+        },
+      ],
+      cover: [
+        {
+          src: '/projects/melibar/home-dark.webp',
+          alt:
+            'Inicio de Melibar en tema oscuro: botones de venta y compra, ventas del mes y alertas de encargos y stock.',
+        },
+        {
+          src: '/projects/melibar/home.webp',
+          alt: 'La misma pantalla de inicio en tema claro, en tono crema.',
+        },
+      ],
+      sections: [
+        {
+          key: 'problem',
+          id: 'problema',
+          title: 'El problema',
+          type: 'text',
+          paragraphs: [
+            'Llevaba el inventario en un Excel con hojas de inventario, movimientos, compras y un resumen. Funcionaba, pero con el tiempo los errores empezaron a distorsionar los números:',
+          ],
+          list: [
+            'Las ventas totales se sumaban dos veces en una celda.',
+            'El valor del inventario ignoraba los productos agregados después.',
+            'Agregar un producto obligaba a tocar tres hojas y copiar fórmulas.',
+            'Sin listas desplegables, se colaban variantes como “Transferencia ” con un espacio de más.',
+            'No había forma de ver quién me debía plata.',
+          ],
+        },
+        {
+          key: 'goals',
+          id: 'objetivos',
+          title: 'Qué debía lograr',
+          type: 'compare',
+          columns: [
+            {
+              title: 'Objetivos',
+              items: [
+                'Registrar una venta en menos de 15 segundos desde el celular.',
+                'Crear un producto en una sola pantalla, con precios sugeridos.',
+                'Stock, costo promedio y ganancia siempre calculados y siempre correctos.',
+                'Métricas por mes que se puedan comparar.',
+                'Ver y saldar los fiados.',
+              ],
+            },
+            {
+              title: 'Sería un fracaso si…',
+              items: [
+                'Registrar una venta fuera más lento que escribir una fila en el Excel.',
+                'Los números no cuadraran con lo que sé que tengo.',
+                'Se perdieran datos.',
+                'Alguien más pudiera ver mis datos.',
+              ],
+            },
+          ],
+        },
+        {
+          key: 'decisions',
+          id: 'decisiones',
+          title: 'Decisiones clave',
+          type: 'notes',
+          lead:
+            'Para cada decisión comparé opciones y me quedé con la más simple que cumpliera los objetivos.',
+          items: [
+            {
+              title: 'Next.js y Supabase',
+              text:
+                'Comparé Firebase y una app sobre Google Sheets. Elegí Supabase porque una base de datos relacional hace naturales las sumas por mes y el costo promedio, y su plan gratuito alcanza.',
+            },
+            {
+              title: 'Calcular, no guardar',
+              text:
+                'El stock, el costo y la ganancia nunca se guardan: se calculan a partir de los movimientos. Si corrijo una compra vieja, las ganancias de las ventas posteriores se corrigen solas.',
+            },
+            {
+              title: 'Una venta, un producto',
+              text:
+                'Casi siempre vendo un solo producto. Cuando son varios, los registro por separado; así el formulario es corto y rápido.',
+            },
+            {
+              title: 'Precios sugeridos',
+              text:
+                'Cada categoría tiene un recargo mínimo, recomendado y máximo. Al escribir el costo, la app propone los tres precios redondeados a miles, y los puedo editar.',
+            },
+            {
+              title: 'Seguridad por fila',
+              text:
+                'Cada tabla tiene políticas de Row Level Security: la base de datos solo entrega y acepta los datos de quien inició sesión.',
+            },
+            {
+              title: 'App instalable, no de tienda',
+              text:
+                'Es una PWA: se instala en la pantalla de inicio del iPhone sin pasar por la App Store y se actualiza con cada despliegue.',
+            },
+          ],
+        },
+        {
+          key: 'brand',
+          id: 'marca',
+          title: 'Una interfaz con identidad',
+          type: 'phones',
+          paragraphs: [
+            'Quería que la app se sintiera mía y no como un inventario genérico. Partí del logo de la marca, un sello minimalista en blanco y negro, para definir la paleta, la tipografía y el ícono.',
+            'El tema oscuro, “Reserva oculta”, es el principal, y el claro, en tono crema, sigue la configuración del iPhone. Lo apliqué cambiando los tokens de diseño, sin rediseñar las pantallas, para no cambiar la forma de usarla.',
+          ],
+          images: [
+            {
+              src: '/projects/melibar/login-dark.webp',
+              alt:
+                'Inicio de sesión en tema oscuro, con el sello de la marca en crema sobre fondo casi negro.',
+            },
+            {
+              src: '/projects/melibar/sale-dark.webp',
+              alt:
+                'Formulario de nueva venta en tema oscuro, con el precio recomendado y el medio de pago seleccionados.',
+            },
+          ],
+        },
+        {
+          key: 'process',
+          id: 'proceso',
+          title: 'Cómo lo construí',
+          type: 'timeline',
+          lead:
+            'Trabajé con Claude Code, un asistente de programación con IA. Yo definí el problema, tomé las decisiones y revisé cada entrega; la IA me ayudó a escribir especificaciones, planes y código, siempre con pruebas.',
+          items: [
+            {
+              period: '24 de noviembre',
+              role: 'Especificación y plan',
+              summary:
+                'Escribí qué debía hacer la app, qué no y cómo saber si funcionaba. De ahí salió un plan de 17 pasos.',
+            },
+            {
+              period: 'Noviembre – diciembre',
+              role: 'Construcción guiada por pruebas',
+              summary:
+                'Cada regla de cálculo se escribió primero como prueba. Un script cargó los datos del Excel y la app tuvo que reproducir sus mismos totales de control.',
+            },
+            {
+              period: '7 de diciembre',
+              role: 'Estilo de marca',
+              summary:
+                'Paleta, tipografía, sello e ícono a partir del logo, con tema oscuro y claro.',
+            },
+            {
+              period: '16 de diciembre',
+              role: 'Uso real y ajustes',
+              summary:
+                'Después de usarla en el iPhone hice una lista de lo que estorbaba: escribir la cantidad a mano, ver solo productos con stock al vender, proveedores en una lista y un Excel de respaldo más legible.',
+            },
+          ],
+        },
+        {
+          key: 'quality',
+          id: 'calidad',
+          title: 'Calidad',
+          type: 'stats',
+          stats: [
+            {
+              value: '162',
+              label: 'pruebas automatizadas',
+            },
+            {
+              value: '50',
+              label: 'commits',
+            },
+            {
+              value: '3',
+              label: 'semanas',
+            },
+            {
+              value: '$0',
+              label: 'en servicios',
+            },
+          ],
+          paragraphs: [
+            'Las pruebas cubren las reglas de cálculo, los formularios y la importación. Antes de empezar a usarla comparé los totales de la app con los del Excel para confirmar que cuadraban, y la exportación a Excel me sirve de respaldo.',
+          ],
+        },
+        {
+          key: 'tour',
+          id: 'recorrido',
+          title: 'Recorrido por la app',
+          type: 'gallery',
+          lead: 'Las capturas usan datos de ejemplo: los datos reales son privados.',
+        },
+        {
+          key: 'next',
+          id: 'lo-que-sigue',
+          title: 'Lo que sigue',
+          type: 'text',
+          paragraphs: [],
+          list: [
+            'Clientes con dirección, para organizar los domicilios.',
+            'Una lista de compras a partir de los encargos.',
+            'Algún día, una tienda en línea sobre el mismo inventario.',
+          ],
+        },
+      ],
+    },
   },
 
   experience: {

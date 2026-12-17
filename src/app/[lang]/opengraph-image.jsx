@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 // Same text in both languages: "Frontend Developer" is used in Spanish too
-export const alt = 'Melissa Fonnegra Zapata, Frontend Developer';
+export const alt = 'Melissa Fonnegra Zapata, Software Engineer and web developer';
 
 // Same palette as the light theme
 const color = {

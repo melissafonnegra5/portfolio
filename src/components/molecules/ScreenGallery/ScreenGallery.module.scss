@@ -50,36 +50,14 @@
   }
 }
 
-// A thin device bezel so a screen reads as a phone, not a loose image.
-// Always dark, like real hardware, in both themes.
-$bezel: #141414;
-
 .phone {
-  display: block;
+  // The frame itself lives in atoms/PhoneFrame; this class is the hook for
+  // the hover and focus styles above
   width: 100%;
-  overflow: hidden;
-  background: $bezel;
-  border: 3px solid $bezel;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px $shadow;
-  transition: border-color $duration-fast;
 }
 
 .large {
   width: min(340px, 64vw);
-  border-width: 5px;
-  border-radius: 26px;
-}
-
-.image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-
-.large .image {
-  border-radius: 20px;
 }
 
 .caption {

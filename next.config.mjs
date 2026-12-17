@@ -52,11 +52,21 @@ const nextConfig = {
   },
   // Spanish is served at the root (the original URL) and English at /en.
   // /es redirects to / so the same content never has two URLs.
+  // Case studies follow the same rule, with a Spanish path:
+  // /proyectos/melibar in Spanish, /en/projects/melibar in English.
   async redirects() {
-    return [{ source: '/es', destination: '/', permanent: true }];
+    return [
+      { source: '/es', destination: '/', permanent: true },
+      { source: '/es/projects/:slug', destination: '/proyectos/:slug', permanent: true },
+    ];
   },
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/es' }] };
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/es' },
+        { source: '/proyectos/:slug', destination: '/es/projects/:slug' },
+      ],
+    };
   },
 };
 

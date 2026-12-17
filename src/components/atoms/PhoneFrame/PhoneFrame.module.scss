@@ -1,0 +1,40 @@
+@use 'tokens' as *;
+
+// Always dark, like real hardware, in both themes
+$bezel: #141414;
+
+.phone {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: $bezel;
+  border: 3px solid $bezel;
+  // The thin outline keeps the edge visible on the dark theme's background
+  box-shadow:
+    0 0 0 1px $line,
+    0 6px 18px $shadow;
+  transition: border-color $duration-fast;
+}
+
+.small {
+  border-radius: 14px;
+
+  .image {
+    border-radius: 10px;
+  }
+}
+
+.large {
+  border-width: 5px;
+  border-radius: 26px;
+
+  .image {
+    border-radius: 20px;
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
