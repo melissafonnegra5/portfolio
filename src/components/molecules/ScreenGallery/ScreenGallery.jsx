@@ -5,6 +5,10 @@ import Image from 'next/image';
 import { fill } from '@/lib/fill';
 import styles from './ScreenGallery.module.scss';
 
+// Every screenshot in public/projects has this intrinsic size
+const SCREEN_WIDTH = 780;
+const SCREEN_HEIGHT = 1688;
+
 /**
  * Screenshots of an app behind a login: a swipeable strip of phone screens
  * that open, one by one, in a dialog with previous and next.
@@ -19,11 +23,13 @@ export default function ScreenGallery({ title, screens, labels }) {
   const [current, setCurrent] = useState(0);
   const total = screens.length;
   const screen = screens[current];
+  const label = fill(labels.label, { title });
 
   const open = (i) => {
     setCurrent(i);
     dialogRef.current?.showModal();
   };
+  const close = () => dialogRef.current?.close();
   const move = (step) => setCurrent((i) => (i + step + total) % total);
 
   const onKeyDown = (e) => {
@@ -33,12 +39,12 @@ export default function ScreenGallery({ title, screens, labels }) {
 
   // A click on the backdrop lands on the dialog itself, outside its panel
   const onDialogClick = (e) => {
-    if (e.target === dialogRef.current) dialogRef.current.close();
+    if (e.target === dialogRef.current) close();
   };
 
   return (
     <div className={styles.gallery} data-component="molecules/ScreenGallery">
-      <ul className={styles.strip} aria-label={fill(labels.label, { title })}>
+      <ul className={styles.strip} aria-label={label}>
         {screens.map((s, i) => (
           <li key={s.src} className={styles.item}>
             <button type="button" className={styles.thumb} onClick={() => open(i)}>
@@ -46,14 +52,14 @@ export default function ScreenGallery({ title, screens, labels }) {
                 <Image
                   src={s.src}
                   alt=""
-                  width={780}
-                  height={1688}
+                  width={SCREEN_WIDTH}
+                  height={SCREEN_HEIGHT}
                   sizes="180px"
                   className={styles.image}
                 />
               </span>
               <span className={styles.caption}>{s.caption}</span>
-              <span className="sr-only">{fill(labels.open, { caption: s.caption })}</span>
+              <span className="sr-only">{labels.open}</span>
             </button>
           </li>
         ))}
@@ -62,7 +68,7 @@ export default function ScreenGallery({ title, screens, labels }) {
       <dialog
         ref={dialogRef}
         className={styles.dialog}
-        aria-label={fill(labels.label, { title })}
+        aria-label={label}
         onKeyDown={onKeyDown}
         onClick={onDialogClick}
       >
@@ -74,7 +80,7 @@ export default function ScreenGallery({ title, screens, labels }) {
             <button
               type="button"
               className={styles.close}
-              onClick={() => dialogRef.current?.close()}
+              onClick={close}
               aria-label={labels.close}
             >
               <span aria-hidden="true">×</span>
@@ -95,8 +101,8 @@ export default function ScreenGallery({ title, screens, labels }) {
                 key={screen.src}
                 src={screen.src}
                 alt={screen.alt}
-                width={780}
-                height={1688}
+                width={SCREEN_WIDTH}
+                height={SCREEN_HEIGHT}
                 sizes="(max-width: 600px) 70vw, 340px"
                 className={styles.image}
               />

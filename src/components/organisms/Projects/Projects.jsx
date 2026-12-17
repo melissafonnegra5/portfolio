@@ -16,7 +16,7 @@ export default function Projects({ t, id }) {
             key={project.slug}
             project={project}
             labels={t.card}
-            className={project.screens ? styles.wide : ''}
+            className={project.screens?.length ? styles.wide : ''}
           />
         ))}
       </div>

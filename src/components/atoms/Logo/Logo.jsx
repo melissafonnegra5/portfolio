@@ -3,7 +3,11 @@
 import { scrollToTop } from '@/lib/scroll';
 import styles from './Logo.module.scss';
 
-/** @param {{ href: string, label: string }} props */
+/**
+ * The visible initials come first in the accessible name, so voice control
+ * users can say what they see.
+ * @param {{ href: string, label: string }} props
+ */
 export default function Logo({ href, label }) {
   const onClick = (event) => {
     event.preventDefault();
@@ -16,14 +20,14 @@ export default function Logo({ href, label }) {
     <a
       href={href}
       className={styles.logo}
-      aria-label={label}
       onClick={onClick}
       data-component="atoms/Logo"
     >
       <span className={styles.mark} aria-hidden="true">
         {'</>'}
       </span>
-      <span aria-hidden="true">MF</span>
+      MF
+      <span className="sr-only">, {label}</span>
     </a>
   );
 }

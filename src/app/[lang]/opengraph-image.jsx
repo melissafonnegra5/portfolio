@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import sharp from 'sharp';
-import { dictionaries, hasLocale, locales } from '@/content';
+import { dictionaries, hasLocale } from '@/content';
 import { site } from '@/lib/site';
 
 export const size = { width: 1200, height: 630 };
@@ -22,9 +22,7 @@ const color = {
 };
 
 // One image per language, generated at build time
-export function generateStaticParams() {
-  return locales.map((lang) => ({ lang }));
-}
+export { generateStaticParams } from './layout';
 
 // Cached so the files are read and converted once at build time
 async function getAssets() {

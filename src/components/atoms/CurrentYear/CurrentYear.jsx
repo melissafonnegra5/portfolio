@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-// The year is read in the browser; the prerender uses the build year
+// The year is read in the browser; the prerender uses a fixed year
 const subscribe = () => () => {};
 const getYear = () => new Date().getFullYear();
 const getServerYear = () => 2026;

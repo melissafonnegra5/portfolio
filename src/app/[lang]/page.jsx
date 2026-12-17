@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import Navbar from '@/components/organisms/Navbar';
 import Hero from '@/components/organisms/Hero';
 import About from '@/components/organisms/About';
@@ -6,7 +7,6 @@ import Skills from '@/components/organisms/Skills';
 import Projects from '@/components/organisms/Projects';
 import Experience from '@/components/organisms/Experience';
 import Contact from '@/components/organisms/Contact';
-import { notFound } from 'next/navigation';
 import { dictionaries, hasLocale } from '@/content';
 
 export default async function Home({ params }) {

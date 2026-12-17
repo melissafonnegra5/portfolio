@@ -10,8 +10,8 @@ const SIDES = ['top', 'right', 'bottom', 'left'];
  * Inspect mode, like Figma's Dev Mode: hovering or tabbing onto a component
  * (any element with data-component) draws its box, paddings and its name
  * in the site's Atomic Design.
+ * @param {{ label: string, message: string }} props
  */
-/** @param {{ label: string, message: string }} props */
 export default function Inspector({ label, message }) {
   const [active, setActive] = useState(false);
   const [box, setBox] = useState(null);

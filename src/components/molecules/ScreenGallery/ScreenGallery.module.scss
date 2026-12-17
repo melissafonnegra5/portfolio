@@ -17,7 +17,10 @@
   scrollbar-color: $line transparent;
 }
 
+// Positioned so the button's visually hidden label stays inside the
+// scrolling strip instead of widening the page on phones
 .item {
+  position: relative;
   flex: 0 0 9.5rem;
   scroll-snap-align: start;
 }
@@ -28,9 +31,6 @@
   align-items: center;
   gap: $space-2;
   width: 100%;
-  padding: 0;
-  font: inherit;
-  color: inherit;
   background: none;
   border: 0;
   cursor: zoom-in;
@@ -94,7 +94,6 @@ $bezel: #141414;
   max-height: none;
   width: 100%;
   height: 100%;
-  padding: 0;
   color: $ink;
   background: transparent;
   border: 0;
@@ -153,15 +152,10 @@ $bezel: #141414;
   width: 44px;
   height: 44px;
   font-size: $text-md;
-  color: $ink;
   background: $surface;
   border: 1.5px solid $ink;
   border-radius: $radius;
   cursor: pointer;
-
-  &:focus-visible {
-    @include focus-ring;
-  }
 }
 
 .close {
