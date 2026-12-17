@@ -1,0 +1,169 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.gallery {
+  min-width: 0;
+}
+
+// Scrolls sideways; the next screen peeks in to hint that there's more
+.strip {
+  display: flex;
+  gap: $space-4;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding: $space-2 $space-1 $space-4;
+  scrollbar-width: thin;
+  scrollbar-color: $line transparent;
+}
+
+.item {
+  flex: 0 0 9.5rem;
+  scroll-snap-align: start;
+}
+
+.thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: none;
+
+    .phone {
+      @include focus-ring;
+    }
+  }
+
+  @include hover {
+    .phone {
+      border-color: $select;
+    }
+  }
+}
+
+// A thin device bezel so a screen reads as a phone, not a loose image.
+// Always dark, like real hardware, in both themes.
+$bezel: #141414;
+
+.phone {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: $bezel;
+  border: 3px solid $bezel;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px $shadow;
+  transition: border-color $duration-fast;
+}
+
+.large {
+  width: min(340px, 64vw);
+  border-width: 5px;
+  border-radius: 26px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.large .image {
+  border-radius: 20px;
+}
+
+.caption {
+  font-size: $text-sm;
+  color: $ink-muted;
+  text-align: center;
+  line-height: $leading-snug;
+}
+
+.dialog {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: $ink;
+  background: transparent;
+  border: 0;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.7);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-4;
+  min-height: 100%;
+  padding: $space-5 $gutter-mobile;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  width: min(100%, 34rem);
+  padding: $space-2 $space-2 $space-2 $space-4;
+  background: $surface;
+  border-radius: $radius;
+}
+
+.count {
+  font-family: $font-mono;
+  font-size: $text-sm;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+
+  @include down($bp-sm) {
+    gap: $space-2;
+  }
+}
+
+.close,
+.arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: $text-md;
+  color: $ink;
+  background: $surface;
+  border: 1.5px solid $ink;
+  border-radius: $radius;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.close {
+  border-color: transparent;
+}

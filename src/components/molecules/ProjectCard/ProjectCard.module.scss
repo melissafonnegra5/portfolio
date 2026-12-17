@@ -76,3 +76,20 @@
     color: $select;
   }
 }
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  flex: 1;
+}
+
+// Card with screenshots: text on the left, the screens on the right
+.withScreens {
+  @include up($bp-lg) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: $space-6;
+  }
+}

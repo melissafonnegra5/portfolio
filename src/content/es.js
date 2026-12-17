@@ -6,29 +6,31 @@ const es = {
   path: '/',
 
   meta: {
-    title: 'Melissa Fonnegra | Ingeniera de Software · Frontend Developer',
+    title: 'Melissa Fonnegra | Ingeniera de Software · Desarrolladora web',
     description:
-      'Melissa Fonnegra Zapata, Ingeniera de Software y Frontend Developer con más de 6 años de experiencia en desarrollo web, Drupal headless con React y Next.js, accesibilidad WCAG y SEO técnico.',
+      'Melissa Fonnegra Zapata, Ingeniera de Software y desarrolladora web con más de 6 años de experiencia: frontend con React y Next.js, Drupal headless, despliegues en AWS, accesibilidad WCAG y SEO técnico.',
     ogDescription:
-      'Frontend Developer en Dentsu: diseños de Figma convertidos en sitios accesibles para marcas de banca, salud, retail y consumo masivo.',
-    twitterTitle: 'Melissa Fonnegra | Frontend Developer',
-    jobTitle: 'Ingeniera de Software · Frontend Developer & UI Specialist',
+      'Desarrolladora web en Dentsu: sitios accesibles con React y Next.js sobre Drupal, para marcas de banca, salud, retail y consumo masivo.',
+    twitterTitle: 'Melissa Fonnegra | Desarrolladora web',
+    jobTitle: 'Ingeniera de Software · Desarrolladora web frontend y Drupal',
     keywords: [
       'Melissa Fonnegra',
       'Melissa Fonnegra Zapata',
       'Ingeniera de Software',
       'Frontend Developer',
+      'Desarrolladora web',
       'Drupal headless',
+      'Drupal 11',
       'React',
       'Next.js',
-      'SASS',
+      'AWS',
       'Accesibilidad WCAG',
       'SEO técnico',
       'Medellín',
       'Colombia',
     ],
-    ogTagline: 'Ingeniera de Software y Frontend Developer en Dentsu. Convierto diseños de Figma en sitios accesibles.',
-    knowsAbout: ['Accesibilidad web (WCAG)', 'SEO técnico'],
+    ogTagline: 'Ingeniera de Software y desarrolladora web en Dentsu. Del diseño en Figma al sitio en producción.',
+    knowsAbout: ['Accesibilidad web (WCAG)', 'SEO técnico', 'Drupal', 'Amazon Web Services'],
   },
 
   ids: {
@@ -65,7 +67,7 @@ const es = {
   ],
 
   hero: {
-    lead: 'Ingeniera de Software y Frontend Developer en Dentsu. Convierto diseños de Figma en sitios web accesibles y fieles al detalle para marcas de banca, salud, retail y consumo masivo.',
+    lead: 'Ingeniera de Software y desarrolladora web en Dentsu. Llevo diseños de Figma a sitios accesibles con React y Next.js, y también me encargo de lo que hay detrás: Drupal, migraciones y despliegues en AWS.',
     primary: 'Ver proyectos',
     secondary: 'Escríbeme',
     photoAlt:
@@ -77,15 +79,15 @@ const es = {
   about: {
     title: 'Sobre mí',
     paragraphs: [
-      'Soy Ingeniera de Software con más de 6 años de experiencia en desarrollo frontend. Desde 2020 trabajo en Dentsu, donde construyo y mantengo portales corporativos y landing pages para marcas de banca, salud, retail y consumo masivo, lidero proyectos y trabajo de la mano con los clientes.',
-      'Mi fuerte es llevar prototipos de Figma a código: interfaces responsivas, accesibles y fieles al diseño, organizadas con Atomic Design. Trabajo con HTML semántico, SASS, Bootstrap 5, JavaScript moderno, React y Next.js, y con Drupal como CMS desacoplado (headless).',
+      'Soy Ingeniera de Software con más de 6 años de experiencia en desarrollo web. Desde 2020 trabajo en Dentsu, donde construyo y mantengo portales corporativos y landing pages para marcas de banca, salud, retail y consumo masivo, lidero proyectos y trabajo de la mano con los clientes.',
+      'Mi fuerte es llevar prototipos de Figma a código: interfaces responsivas, accesibles y fieles al diseño, organizadas con Atomic Design. Trabajo con HTML semántico, SASS, Bootstrap 5, JavaScript moderno, React y Next.js, y con Drupal como CMS desacoplado (headless), donde también desarrollo módulos, migro contenido entre entornos y doy soporte a los despliegues en AWS.',
       'También cuido lo que no siempre se ve: accesibilidad WCAG, SEO técnico y planes de taggeo para medir resultados. Uso herramientas de IA para maquetar, refactorizar y resolver incidencias más rápido, sin perder calidad.',
     ],
     facts: [
       {
         term: 'Enfoque',
         detail:
-          'Maquetación pixel-perfect, design systems con Atomic Design y Drupal headless con React y Next.js.',
+          'Maquetación pixel-perfect con Atomic Design, Drupal headless con React y Next.js, y migraciones y despliegues en AWS.',
       },
       {
         term: 'Sectores',
@@ -137,18 +139,18 @@ const es = {
 
   skills: {
     title: 'Con qué trabajo',
-    lead: 'Las herramientas que uso en mi día a día, desde la maquetación hasta la medición de resultados.',
+    lead: 'Las herramientas de mi día a día: desde la maquetación y el código hasta el CMS, la nube y la medición de resultados.',
     sets: [
       {
         name: 'Frontend y maquetación UI',
         skills: [
           'HTML5 semántico',
-          'CSS3',
-          'SASS',
+          'CSS3 y SASS',
           'Bootstrap 5',
           'Atomic Design',
           'Figma (Handoff / Dev Mode)',
           'Responsive Design',
+          'Accesibilidad WCAG / a11y',
         ],
       },
       {
@@ -159,29 +161,30 @@ const es = {
           'Next.js',
           'jQuery',
           'APIs REST',
-          'Componentes modulares reactivos',
+          'PWA',
         ],
       },
       {
-        name: 'CMS y arquitectura',
+        name: 'Backend y CMS',
         skills: [
-          'Drupal 8, 9 y 10',
+          'Drupal 8 a 11',
           'Drupal desacoplado / Headless CMS',
-          'PHP básico',
-          'SQL básico',
-          'Desarrollo asistido por IA',
+          'PHP y módulos de Drupal',
+          'Migración de contenido y configuración',
+          'PostgreSQL y Supabase',
+          'SSO con SAML / Azure Entra',
         ],
       },
       {
-        name: 'SEO, calidad y analítica',
+        name: 'Nube, calidad y analítica',
         skills: [
-          'SEO técnico',
-          'Accesibilidad WCAG / a11y',
-          'Plan de taggeo',
-          'Analítica digital',
-          'Git',
-          'Bitbucket',
+          'AWS: despliegues y soporte',
+          'Git, GitHub y Bitbucket',
           'DDEV',
+          'Pruebas con Vitest',
+          'SEO técnico',
+          'Plan de taggeo y analítica',
+          'Desarrollo asistido por IA',
         ],
       },
     ],
@@ -212,8 +215,73 @@ const es = {
       code: 'Ver código',
       codeSr: ' de {title} en GitHub (se abre en una pestaña nueva)',
       tags: 'Tecnologías de {title}',
+      gallery: {
+        label: 'Capturas de {title}',
+        open: ': ampliar captura',
+        close: 'Cerrar capturas',
+        prev: 'Captura anterior',
+        next: 'Captura siguiente',
+        count: '{n} de {total}',
+      },
     },
     personal: [
+      {
+        slug: 'melibar',
+        title: 'Melibar',
+        description:
+          'App web que diseñé y desarrollé para llevar mi emprendimiento de licores, en reemplazo de un Excel con errores. Registro una venta en segundos desde el celular; el stock, el costo promedio y la ganancia se calculan solos, y la app sugiere precios por categoría. También lleva fiados, encargos, métricas por mes y respaldo en Excel. Como tiene login, estas capturas usan datos de ejemplo.',
+        tags: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'PWA', 'SASS', 'Vitest'],
+        github: null,
+        demo: null,
+        status: null,
+        screens: [
+          {
+            src: '/projects/melibar/login.webp',
+            caption: 'Inicio de sesión',
+            alt: 'Pantalla de inicio de sesión de Melibar con el sello de la marca, campos de correo y contraseña y el botón Entrar.',
+          },
+          {
+            src: '/projects/melibar/home.webp',
+            caption: 'Inicio',
+            alt: 'Inicio con botones de venta y compra, ventas del mes, ganancia, botellas vendidas y una lista de encargos próximos y productos con poco stock.',
+          },
+          {
+            src: '/projects/melibar/sale.webp',
+            caption: 'Nueva venta',
+            alt: 'Formulario de nueva venta con un tequila elegido, su stock, cantidad, precio recomendado seleccionado entre mínimo, recomendado y máximo, y Nequi como medio de pago.',
+          },
+          {
+            src: '/projects/melibar/products.webp',
+            caption: 'Productos',
+            alt: 'Lista de productos filtrable por categoría, con costo promedio, precio mínimo y recomendado y una etiqueta de stock en verde, amarillo o rojo.',
+          },
+          {
+            src: '/projects/melibar/new-product.webp',
+            caption: 'Nuevo producto',
+            alt: 'Formulario de nuevo producto: al escribir el costo, la app sugiere el precio mínimo, recomendado y máximo según la categoría.',
+          },
+          {
+            src: '/projects/melibar/movements.webp',
+            caption: 'Movimientos',
+            alt: 'Historial de movimientos con totales de fiados y encargos, filtros por tipo, mes y producto, y ventas marcadas como Debe.',
+          },
+          {
+            src: '/projects/melibar/debts.webp',
+            caption: 'Fiados',
+            alt: 'Fiados: total por cobrar y lista de clientes con lo que deben, desde cuándo y un botón para marcar pagado.',
+          },
+          {
+            src: '/projects/melibar/orders.webp',
+            caption: 'Encargos',
+            alt: 'Encargos activos con cliente, producto, fecha de entrega, precio acordado y botones para marcarlos conseguidos, entregados o cancelarlos.',
+          },
+          {
+            src: '/projects/melibar/metrics.webp',
+            caption: 'Métricas',
+            alt: 'Métricas del mes: ventas, costo de lo vendido, ganancia y margen, unidades y pérdidas, y una gráfica de ventas por mes.',
+          },
+        ],
+      },
       {
         slug: 'portfolio',
         title: 'Portfolio',
@@ -235,7 +303,50 @@ const es = {
         status: 'En construcción',
       },
     ],
-    stack: ['JavaScript ES6+', 'React', 'Next.js', 'HTML / CSS', 'Bootstrap 5', 'PHP', 'Drupal CMS'],
+    stack: ['JavaScript ES6+', 'React', 'Next.js', 'HTML / CSS', 'SASS', 'Bootstrap 5', 'Drupal 8 a 11', 'PHP', 'AWS'],
+    cases: [
+      {
+        slug: 'aws-migration',
+        title: 'Migración de un portal a AWS',
+        context: 'Caja de compensación · Drupal 10 → 11',
+        steps: [
+          {
+            term: 'Reto',
+            detail: 'El portal salía de su hosting anterior y había desarrollos que solo existían allí, sin llegar todavía al entorno nuevo en AWS.',
+          },
+          {
+            term: 'Qué hice',
+            detail: 'Comparé los dos entornos, porté el código y la configuración, y migré el contenido por su identificador único para que no chocara con el existente.',
+          },
+          {
+            term: 'Resultado',
+            detail: '116 contenidos migrados y 108 de 108 páginas respondiendo bien en el entorno nuevo.',
+          },
+        ],
+        tags: ['Drupal 11', 'PHP', 'AWS', 'Git'],
+      },
+      {
+        slug: 'integrations',
+        title: 'Integraciones después de la migración',
+        context: 'Caja de compensación · soporte',
+        steps: [
+          {
+            term: 'Reto',
+            detail: 'En el entorno nuevo fallaban la búsqueda del sitio y el inicio de sesión corporativo (SSO).',
+          },
+          {
+            term: 'Qué hice',
+            detail: 'Seguí cada error hasta su causa: una credencial de producción copiada en desarrollo y una aplicación que faltaba registrar en Azure.',
+          },
+          {
+            term: 'Resultado',
+            detail: 'La búsqueda quedó reindexada e igual a producción, y el SSO, con una guía paso a paso para que el administrador lo cierre.',
+          },
+        ],
+        tags: ['OpenSearch', 'SAML', 'Azure Entra', 'Documentación'],
+      },
+    ],
+
     sectors: [
       { key: 'all', label: 'Todos' },
       { key: 'salud', label: 'Salud' },
@@ -291,12 +402,12 @@ const es = {
           'Construyo, maqueto y mantengo portales corporativos, aplicaciones web y landing pages promocionales para marcas líderes, con alta exigencia técnica y visual.',
         highlights: [
           'Lidero proyectos, acompaño a las personas nuevas del equipo y hablo directamente con los clientes.',
-          'Arquitectura desacoplada: backends en Drupal 8, 9 y 10 integrados con interfaces en React y Next.js.',
+          'Arquitectura desacoplada: backends en Drupal 8 a 11 integrados con interfaces en React y Next.js, incluida la migración de un portal de Pantheon a AWS.',
           'Traslado pixel-perfect de prototipos en Figma (Dev Mode, variables y tokens) a código con Atomic Design.',
           'Componentes en JavaScript ES6+: filtros dinámicos, simuladores, calculadoras y breadcrumbs.',
           'Accesibilidad WCAG 2.1, SEO técnico y planes de taggeo para medir conversiones.',
           'Desarrollo asistido por IA para maquetar, refactorizar y resolver incidencias más rápido.',
-          'Entornos locales con DDEV, Git y Bitbucket, y soporte continuo a producción.',
+          'Diagnóstico de incidencias en producción e integraciones (búsqueda, SSO), con documentación técnica para el equipo.',
         ],
       },
       {
