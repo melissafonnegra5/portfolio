@@ -304,48 +304,6 @@ const en = {
       },
     ],
     stack: ['JavaScript ES6+', 'React', 'Next.js', 'HTML / CSS', 'SASS', 'Bootstrap 5', 'Drupal 8 to 11', 'PHP', 'AWS'],
-    cases: [
-      {
-        slug: 'aws-migration',
-        title: 'Moving a portal to AWS',
-        context: 'Family compensation fund · Drupal 10 → 11',
-        steps: [
-          {
-            term: 'Challenge',
-            detail: 'The portal was leaving its previous host, and some work existed only there, not yet in the new AWS environment.',
-          },
-          {
-            term: 'What I did',
-            detail: 'I compared both environments, ported the code and configuration, and migrated content by its unique ID so it wouldn’t clash with existing content.',
-          },
-          {
-            term: 'Result',
-            detail: '116 content items migrated and 108 of 108 pages working in the new environment.',
-          },
-        ],
-        tags: ['Drupal 11', 'PHP', 'AWS', 'Git'],
-      },
-      {
-        slug: 'integrations',
-        title: 'Integrations after the migration',
-        context: 'Family compensation fund · support',
-        steps: [
-          {
-            term: 'Challenge',
-            detail: 'In the new environment, site search and corporate sign-in (SSO) were failing.',
-          },
-          {
-            term: 'What I did',
-            detail: 'I traced each error to its cause: a production credential copied into development, and an app still missing from Azure’s registry.',
-          },
-          {
-            term: 'Result',
-            detail: 'Search was reindexed and now matches production; for SSO, I wrote a step-by-step guide so the admin can finish it.',
-          },
-        ],
-        tags: ['OpenSearch', 'SAML', 'Azure Entra', 'Documentation'],
-      },
-    ],
 
     sectors: [
       { key: 'all', label: 'All' },
@@ -402,12 +360,13 @@ const en = {
           'I build, lay out and maintain corporate websites, web apps and promotional landing pages for leading brands, with high technical and visual standards.',
         highlights: [
           'I lead projects, mentor new teammates and work directly with clients.',
-          'Decoupled architecture: Drupal 8 to 11 back ends integrated with React and Next.js front ends, including moving a portal from Pantheon to AWS.',
+          'Decoupled architecture: Drupal 8 to 11 back ends integrated with React and Next.js front ends.',
+          'Moved a family compensation fund’s portal from Pantheon to AWS (Drupal 10 → 11): code, configuration and 100+ content items, without clashing with existing content.',
           'Pixel-perfect translation of Figma prototypes (Dev Mode, variables and tokens) into code with Atomic Design.',
           'ES6+ JavaScript components: dynamic filters, simulators, calculators and breadcrumbs.',
           'WCAG 2.1 accessibility, technical SEO and tagging plans to measure conversions.',
           'AI-assisted development to build layouts, refactor and fix issues faster.',
-          'Troubleshooting production issues and integrations (search, SSO), with technical documentation for the team.',
+          'Troubleshooting production issues and integrations, such as site search and corporate sign-in (SSO), with technical guides for the team.',
         ],
       },
       {

@@ -1,4 +1,3 @@
-import CaseCard from '@/components/molecules/CaseCard';
 import ProjectCard from '@/components/molecules/ProjectCard';
 import BrandExplorer from '@/components/organisms/BrandExplorer';
 import Tag from '@/components/atoms/Tag';
@@ -30,12 +29,6 @@ export default function Projects({ t, id }) {
           </Tag>
         ))}
       </ul>
-
-      <div className={styles.cases}>
-        {t.cases.map((item) => (
-          <CaseCard key={item.slug} item={item} tagsLabel={t.card.tags} />
-        ))}
-      </div>
 
       <BrandExplorer t={t} />
     </Section>

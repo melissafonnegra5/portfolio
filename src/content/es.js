@@ -304,48 +304,6 @@ const es = {
       },
     ],
     stack: ['JavaScript ES6+', 'React', 'Next.js', 'HTML / CSS', 'SASS', 'Bootstrap 5', 'Drupal 8 a 11', 'PHP', 'AWS'],
-    cases: [
-      {
-        slug: 'aws-migration',
-        title: 'Migración de un portal a AWS',
-        context: 'Caja de compensación · Drupal 10 → 11',
-        steps: [
-          {
-            term: 'Reto',
-            detail: 'El portal salía de su hosting anterior y había desarrollos que solo existían allí, sin llegar todavía al entorno nuevo en AWS.',
-          },
-          {
-            term: 'Qué hice',
-            detail: 'Comparé los dos entornos, porté el código y la configuración, y migré el contenido por su identificador único para que no chocara con el existente.',
-          },
-          {
-            term: 'Resultado',
-            detail: '116 contenidos migrados y 108 de 108 páginas respondiendo bien en el entorno nuevo.',
-          },
-        ],
-        tags: ['Drupal 11', 'PHP', 'AWS', 'Git'],
-      },
-      {
-        slug: 'integrations',
-        title: 'Integraciones después de la migración',
-        context: 'Caja de compensación · soporte',
-        steps: [
-          {
-            term: 'Reto',
-            detail: 'En el entorno nuevo fallaban la búsqueda del sitio y el inicio de sesión corporativo (SSO).',
-          },
-          {
-            term: 'Qué hice',
-            detail: 'Seguí cada error hasta su causa: una credencial de producción copiada en desarrollo y una aplicación que faltaba registrar en Azure.',
-          },
-          {
-            term: 'Resultado',
-            detail: 'La búsqueda quedó reindexada e igual a producción, y el SSO, con una guía paso a paso para que el administrador lo cierre.',
-          },
-        ],
-        tags: ['OpenSearch', 'SAML', 'Azure Entra', 'Documentación'],
-      },
-    ],
 
     sectors: [
       { key: 'all', label: 'Todos' },
@@ -402,12 +360,13 @@ const es = {
           'Construyo, maqueto y mantengo portales corporativos, aplicaciones web y landing pages promocionales para marcas líderes, con alta exigencia técnica y visual.',
         highlights: [
           'Lidero proyectos, acompaño a las personas nuevas del equipo y hablo directamente con los clientes.',
-          'Arquitectura desacoplada: backends en Drupal 8 a 11 integrados con interfaces en React y Next.js, incluida la migración de un portal de Pantheon a AWS.',
+          'Arquitectura desacoplada: backends en Drupal 8 a 11 integrados con interfaces en React y Next.js.',
+          'Migración del portal de una caja de compensación de Pantheon a AWS (Drupal 10 → 11): código, configuración y más de 100 contenidos, sin chocar con lo que ya existía.',
           'Traslado pixel-perfect de prototipos en Figma (Dev Mode, variables y tokens) a código con Atomic Design.',
           'Componentes en JavaScript ES6+: filtros dinámicos, simuladores, calculadoras y breadcrumbs.',
           'Accesibilidad WCAG 2.1, SEO técnico y planes de taggeo para medir conversiones.',
           'Desarrollo asistido por IA para maquetar, refactorizar y resolver incidencias más rápido.',
-          'Diagnóstico de incidencias en producción e integraciones (búsqueda, SSO), con documentación técnica para el equipo.',
+          'Diagnóstico de incidencias en producción e integraciones, como la búsqueda del sitio y el inicio de sesión corporativo (SSO), con guías técnicas para el equipo.',
         ],
       },
       {
