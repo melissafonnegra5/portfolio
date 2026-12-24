@@ -59,6 +59,8 @@
   @include down($bp-sm) {
     display: none;
   }
+
+  @include inspect-only;
 }
 
 @keyframes point {
@@ -92,35 +94,40 @@
   }
 }
 
-.bottom {
+.actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: $space-5;
-  margin-top: $space-8;
-  padding-top: $space-5;
-  border-top: 1px solid $night-line;
+  gap: $space-3;
+  margin-top: $space-6;
 }
 
-.socials {
-  display: flex;
-  gap: $space-5;
+// Outline buttons on the dark footer
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 48px;
+  padding: $space-3 $space-5;
+  font-weight: 600;
+  color: $night-text;
+  text-decoration: none;
+  background: transparent;
+  border: 1.5px solid $night-muted;
+  border-radius: $radius;
+  transition:
+    border-color $duration-fast,
+    color $duration-fast;
 
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
-    text-underline-offset: 4px;
-
-    @include hover {
-      color: $night-accent;
-    }
+  @include hover {
+    color: $night-accent;
+    border-color: $night-accent;
   }
 }
 
 .copy {
+  margin-top: $space-8;
+  padding-top: $space-5;
   font-size: $text-sm;
   color: $night-muted;
+  border-top: 1px solid $night-line;
 }

@@ -1,0 +1,11 @@
+@use 'tokens' as *;
+
+// The look comes from the caller (see Contact); this only lays out the icon
+.button {
+  cursor: pointer;
+}
+
+.error {
+  flex-basis: 100%;
+  font-size: $text-sm;
+}
