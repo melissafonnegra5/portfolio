@@ -2,13 +2,13 @@
 @use 'mixins' as *;
 
 .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: $space-2;
-  min-height: 40px;
-  padding: $space-2 $space-4;
-  font-size: $text-sm;
-  font-weight: 600;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: $space-2;
   background: transparent;
   border: 1.5px solid $ink;
   border-radius: $radius;
@@ -31,6 +31,11 @@
   @media (hover: none), (max-width: ($bp-md - 1px)) {
     display: none;
   }
+}
+
+// Icon button: the label is its tooltip
+.tip {
+  @include tooltip-label;
 }
 
 .overlay {

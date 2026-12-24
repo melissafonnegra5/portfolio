@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from '@/components/atoms/Icon';
+import { tooltipHandlers } from '@/lib/tooltip';
 import styles from './Inspector.module.scss';
 
 const SIDES = ['top', 'right', 'bottom', 'left'];
@@ -87,9 +88,10 @@ export default function Inspector({ label, message }) {
         aria-pressed={active}
         onClick={toggle}
         data-component="molecules/Inspector"
+        {...tooltipHandlers}
       >
         <Icon name="inspect" size={18} />
-        {label}
+        <span className={styles.tip}>{label}</span>
       </button>
 
       <p className="sr-only" aria-live="polite">

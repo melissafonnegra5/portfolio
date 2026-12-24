@@ -30,13 +30,17 @@ const syncThemeColor = () => {
 export default function Navbar({ links, ids, ui, targetIds, base = '', switchHref }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
+  // The contact block closes every page, so this link stays on the page
+  const contactHref = `#${ids.contact}`;
 
   // The active section is the last one whose top has passed the upper third
   // of the screen. At the very bottom the last section wins: on tall screens
   // the footer can never scroll that high.
   useEffect(() => {
     if (base) return undefined;
-    const sections = links.map((link) => document.getElementById(ids[link.id])).filter(Boolean);
+    const sections = [...links.map((link) => ids[link.id]), ids.contact]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -73,30 +77,72 @@ export default function Navbar({ links, ids, ui, targetIds, base = '', switchHre
     };
   }, [menuOpen]);
 
+  // Tabbing out of the header closes the menu, so focus never lands on
+  // content hidden behind it
+  const onBlur = (event) => {
+    const next = event.relatedTarget;
+    if (menuOpen && next && !event.currentTarget.contains(next)) setMenuOpen(false);
+  };
+
   return (
-    <header className={styles.header} data-component="organisms/Navbar">
+    <header className={styles.header} data-component="organisms/Navbar" onBlur={onBlur}>
       <div className={`container ${styles.bar}`}>
         <Logo href={base || `#${ids.home}`} label={ui.logo} />
 
         <nav aria-label={ui.mainNav} className={styles.nav}>
-          <ul id="menu-principal" className={`${styles.links} ${menuOpen ? styles.open : ''}`}>
-            {links.map((link) => {
-              const id = ids[link.id];
-              const isActive = activeId === id;
-              return (
-                <li key={link.id}>
-                  <a
-                    href={`${base}#${id}`}
-                    className={styles.link}
-                    aria-current={isActive ? 'true' : undefined}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          {/* On large screens only the links show; below, this is the menu
+              panel, with the contact button and the preferences that don't
+              fit in the bar */}
+          <div id="menu-principal" className={`${styles.menu} ${menuOpen ? styles.open : ''}`}>
+            <ul className={styles.links}>
+              {links.map((link) => {
+                const id = ids[link.id];
+                const isActive = activeId === id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`${base}#${id}`}
+                      className={styles.link}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className={styles.menuExtras}>
+              <a
+                href={contactHref}
+                className={`${styles.contact} ${styles.menuContact}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {ui.contact}
+              </a>
+              <div className={styles.menuPrefs} role="group" aria-label={ui.preferences}>
+                <PreferenceToggle
+                  name="theme"
+                  on="dark"
+                  off="light"
+                  icon="moon"
+                  label={ui.dark}
+                  onChange={syncThemeColor}
+                  showLabel
+                  className={styles.menuTheme}
+                />
+                <PreferenceToggle
+                  name="contrast"
+                  on="more"
+                  off="normal"
+                  icon="contrast"
+                  label={ui.contrast}
+                  showLabel
+                  className={styles.menuContrast}
+                />
+              </div>
+            </div>
+          </div>
         </nav>
 
         <div className={styles.actions}>
@@ -113,6 +159,7 @@ export default function Navbar({ links, ids, ui, targetIds, base = '', switchHre
             icon="moon"
             label={ui.dark}
             onChange={syncThemeColor}
+            className={styles.barTheme}
           />
           <PreferenceToggle
             name="contrast"
@@ -120,9 +167,16 @@ export default function Navbar({ links, ids, ui, targetIds, base = '', switchHre
             off="normal"
             icon="contrast"
             label={ui.contrast}
-            showLabel
+            className={styles.barContrast}
           />
           <Inspector label={ui.inspect} message={ui.inspectOn} />
+          <a
+            href={contactHref}
+            className={styles.contact}
+            aria-current={activeId === ids.contact ? 'true' : undefined}
+          >
+            {ui.contact}
+          </a>
           <button
             type="button"
             className={`${styles.burger} ${menuOpen ? styles.burgerOpen : ''}`}

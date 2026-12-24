@@ -2,13 +2,14 @@
 @use 'mixins' as *;
 
 .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: $space-2;
-  min-width: 40px;
-  min-height: 40px;
-  padding: $space-2 $space-3;
+  min-width: 44px;
+  min-height: 44px;
+  padding: $space-2;
   font-size: $text-sm;
   font-weight: 600;
   background: transparent;
@@ -27,9 +28,13 @@
   }
 }
 
-// Icon only below xl; the text stays for screen readers
-.label {
-  @include down($bp-xl) {
-    @include visually-hidden;
-  }
+// Icon button: the label is its tooltip
+.tip {
+  @include tooltip-label;
+}
+
+// With a visible label (inside the mobile menu)
+.withLabel {
+  justify-content: flex-start;
+  padding-inline: $space-3 $space-4;
 }

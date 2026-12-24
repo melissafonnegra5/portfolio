@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import Icon from '@/components/atoms/Icon';
 import { PREFERENCE_EVENT } from '@/lib/preferences';
+import { tooltipHandlers } from '@/lib/tooltip';
 import styles from './PreferenceToggle.module.scss';
 
 const subscribe = (callback) => {
@@ -21,7 +22,9 @@ const subscribe = (callback) => {
  *   label: string,
  *   showLabel?: boolean,
  *   onChange?: (value: string) => void,
+ *   className?: string,
  * }} props
+ * Without `showLabel` it's an icon button whose label shows as a tooltip.
  */
 export default function PreferenceToggle({
   name,
@@ -31,6 +34,7 @@ export default function PreferenceToggle({
   label,
   showLabel = false,
   onChange,
+  className = '',
 }) {
   const getSnapshot = useCallback(() => document.documentElement.dataset[name] === on, [name, on]);
   const active = useSyncExternalStore(subscribe, getSnapshot, () => false);
@@ -50,13 +54,14 @@ export default function PreferenceToggle({
   return (
     <button
       type="button"
-      className={styles.toggle}
+      className={`${styles.toggle} ${showLabel ? styles.withLabel : ''} ${className}`}
       aria-pressed={active}
       onClick={toggle}
       data-component="atoms/PreferenceToggle"
+      {...(showLabel ? {} : tooltipHandlers)}
     >
       <Icon name={icon} size={18} />
-      <span className={showLabel ? styles.label : 'sr-only'}>{label}</span>
+      <span className={showLabel ? styles.label : styles.tip}>{label}</span>
     </button>
   );
 }

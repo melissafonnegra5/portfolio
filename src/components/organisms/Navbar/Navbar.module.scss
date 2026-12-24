@@ -15,6 +15,12 @@
   justify-content: space-between;
   gap: $space-5;
   height: $nav-height;
+
+  // The nav is empty in the bar here (its menu is a panel): only the logo
+  // and the actions share the room
+  @include down($bp-lg) {
+    gap: $space-2;
+  }
 }
 
 .links {
@@ -64,6 +70,57 @@
   display: flex;
   align-items: center;
   gap: $space-3;
+
+  @include down($bp-lg) {
+    gap: $space-2;
+  }
+}
+
+// Filled call to action, always at hand
+.contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: $space-2 $space-4;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $on-ink;
+  white-space: nowrap;
+  text-decoration: none;
+  background: $ink;
+  border: 1.5px solid $ink;
+  border-radius: $radius;
+  transition:
+    background $duration-fast,
+    border-color $duration-fast;
+
+  @include hover {
+    background: $select;
+    border-color: $select;
+  }
+
+  @include down($bp-xs) {
+    padding-inline: $space-3;
+  }
+}
+
+// Only inside the mobile menu
+.menuExtras {
+  display: none;
+}
+
+// The bar's toggles move into the menu when the bar runs out of room
+.barContrast {
+  @include down($bp-phone) {
+    display: none;
+  }
+}
+
+.barTheme {
+  @include down($bp-xs) {
+    display: none;
+  }
 }
 
 .burger {
@@ -99,11 +156,10 @@
     display: flex;
   }
 
-  .links {
+  .menu {
     position: fixed;
     inset: $nav-height 0 0;
-    flex-direction: column;
-    gap: 0;
+    overflow-y: auto;
     padding: $space-5 $gutter-mobile;
     background: $paper;
     visibility: hidden;
@@ -115,6 +171,47 @@
     &.open {
       visibility: visible;
       opacity: 1;
+    }
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .menuExtras {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-5;
+    margin-top: $space-6;
+  }
+
+  .menuContact {
+    min-height: 48px;
+    padding-inline: $space-5;
+    font-size: $text-base;
+  }
+
+  .menuPrefs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+
+    @include up($bp-phone) {
+      display: none;
+    }
+  }
+
+  .menuContrast {
+    @include up($bp-phone) {
+      display: none;
+    }
+  }
+
+  .menuTheme {
+    @include up($bp-xs) {
+      display: none;
     }
   }
 
