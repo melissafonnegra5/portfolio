@@ -240,72 +240,72 @@ const es = {
         status: null,
         screens: [
           {
-            src: '/projects/melibar/v2/login.webp',
+            src: '/projects/melibar/v3/login.webp',
             caption: 'Inicio de sesión',
             alt: 'Pantalla de inicio de sesión de Melibar con el sello de la marca, campos de correo y contraseña y el botón Entrar.',
           },
           {
-            src: '/projects/melibar/v2/home.webp',
+            src: '/projects/melibar/v3/home.webp',
             caption: 'Inicio',
             alt: 'Inicio con botones de venta y compra, ventas del mes, ganancia y una lista de lo que requiere atención: encargos próximos, la lista de compras y productos agotados o con poco stock.',
           },
           {
-            src: '/projects/melibar/v2/sale.webp',
+            src: '/projects/melibar/v3/sale.webp',
             caption: 'Nueva venta',
-            alt: 'Formulario de nueva venta con un tequila elegido, su stock, cantidad, precio recomendado seleccionado entre mínimo, recomendado y máximo, y Nequi como medio de pago.',
+            alt: 'Formulario de nueva venta: fecha resumida como Hoy, un tequila elegido con el buscador, su stock, cantidad, el precio mínimo seleccionado entre mínimo, recomendado y máximo, Nequi como medio de pago, y abajo una barra fija con el total y el botón Guardar venta.',
           },
           {
-            src: '/projects/melibar/v2/invoice-read.webp',
+            src: '/projects/melibar/v3/invoice-read.webp',
             caption: 'Compra con factura',
             alt: 'Nueva compra después de leer la foto de la factura: proveedor, fecha y medio de pago llenos, y cada línea del tiquete, como AGUARD SIERRA 750, emparejada con un producto del catálogo, su cantidad y su costo.',
           },
           {
-            src: '/projects/melibar/v2/invoice.webp',
+            src: '/projects/melibar/v3/invoice.webp',
             caption: 'Factura guardada',
             alt: 'Factura guardada con la foto del tiquete, el proveedor, la fecha y los tres productos comprados con su costo por unidad y su total.',
           },
           {
-            src: '/projects/melibar/v2/products.webp',
+            src: '/projects/melibar/v3/products.webp',
             caption: 'Productos',
             alt: 'Lista de productos con pestañas En stock y Por encargo, filtros por categoría, costo promedio, precio mínimo y recomendado y una etiqueta de stock en verde, amarillo o rojo.',
           },
           {
-            src: '/projects/melibar/v2/new-product.webp',
+            src: '/projects/melibar/v3/new-product.webp',
             caption: 'Nuevo producto',
             alt: 'Formulario de nuevo producto: al escribir el costo, la app sugiere el precio mínimo, recomendado y máximo según la categoría. Tiene una casilla para marcarlo como solo por encargo.',
           },
           {
-            src: '/projects/melibar/v2/movements.webp',
+            src: '/projects/melibar/v3/movements.webp',
             caption: 'Movimientos',
             alt: 'Historial de movimientos con totales de fiados, clientes y encargos, filtros por tipo, mes y producto, y compras y ventas con su cliente y domicilio.',
           },
           {
-            src: '/projects/melibar/v2/customers.webp',
+            src: '/projects/melibar/v3/customers.webp',
             caption: 'Clientes',
             alt: 'Lista de clientes ordenada por recurrencia, con cuántas compras lleva cada uno, cuánto ha comprado y la fecha de su última compra.',
           },
           {
-            src: '/projects/melibar/v2/customer.webp',
+            src: '/projects/melibar/v3/customer.webp',
             caption: 'Ficha de cliente',
             alt: 'Ficha de una clienta con total comprado, cada cuánto compra y qué compra más, y su historial con la dirección de entrega y botones para enviar al domiciliario y abrir en Maps.',
           },
           {
-            src: '/projects/melibar/v2/debts.webp',
+            src: '/projects/melibar/v3/debts.webp',
             caption: 'Fiados',
             alt: 'Fiados: total por cobrar y lista de clientes con lo que deben, desde cuándo y un botón para marcar pagado.',
           },
           {
-            src: '/projects/melibar/v2/orders.webp',
+            src: '/projects/melibar/v3/orders.webp',
             caption: 'Encargos',
-            alt: 'Encargos activos por cliente, cada uno con varios productos, fecha de entrega, total, anticipo y botones para marcarlo conseguido, entregarlo o cancelarlo.',
+            alt: 'Encargos activos por cliente, cada uno con varios productos, fecha de entrega, total y anticipo, un solo botón con el siguiente paso, Conseguido o Entregar, y un menú con las demás acciones.',
           },
           {
-            src: '/projects/melibar/v2/shopping-list.webp',
+            src: '/projects/melibar/v3/shopping-list.webp',
             caption: 'Lista de compras',
             alt: 'Lista de compras armada sola con lo que falta para los encargos y lo agotado, con la clienta que lo pidió, cantidades editables y botones para compartirla y guardar la compra.',
           },
           {
-            src: '/projects/melibar/v2/metrics.webp',
+            src: '/projects/melibar/v3/metrics.webp',
             caption: 'Métricas',
             alt: 'Métricas del mes: ventas, costo de lo vendido, domicilios, ganancia y margen, unidades, pérdidas y anticipos recibidos, y una gráfica de ventas por mes.',
           },
@@ -405,12 +405,12 @@ const es = {
       ],
       cover: [
         {
-          src: '/projects/melibar/v2/home-dark.webp',
+          src: '/projects/melibar/v3/home-dark.webp',
           alt:
             'Inicio de Melibar en tema oscuro: botones de venta y compra, ventas del mes y alertas de encargos y stock.',
         },
         {
-          src: '/projects/melibar/v2/home.webp',
+          src: '/projects/melibar/v3/home.webp',
           alt: 'La misma pantalla de inicio en tema claro, en tono crema.',
         },
       ],
@@ -528,12 +528,12 @@ const es = {
           ],
           images: [
             {
-              src: '/projects/melibar/v2/login-dark.webp',
+              src: '/projects/melibar/v3/login-dark.webp',
               alt:
                 'Inicio de sesión en tema oscuro, con el sello de la marca en crema sobre fondo casi negro.',
             },
             {
-              src: '/projects/melibar/v2/sale-dark.webp',
+              src: '/projects/melibar/v3/sale-dark.webp',
               alt:
                 'Formulario de nueva venta en tema oscuro, con el precio recomendado y el medio de pago seleccionados.',
             },

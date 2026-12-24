@@ -240,72 +240,72 @@ const en = {
         status: null,
         screens: [
           {
-            src: '/projects/melibar/v2/login.webp',
+            src: '/projects/melibar/v3/login.webp',
             caption: 'Sign in',
             alt: 'Melibar sign-in screen with the brand seal, email and password fields and the sign-in button.',
           },
           {
-            src: '/projects/melibar/v2/home.webp',
+            src: '/projects/melibar/v3/home.webp',
             caption: 'Home',
             alt: 'Home screen with sale and purchase buttons, monthly sales, profit and a list of what needs attention: upcoming orders, the shopping list and products that are out or running low.',
           },
           {
-            src: '/projects/melibar/v2/sale.webp',
+            src: '/projects/melibar/v3/sale.webp',
             caption: 'New sale',
-            alt: 'New sale form with a tequila selected, its stock, quantity, the recommended price picked from minimum, recommended and maximum, and a mobile wallet as payment method.',
+            alt: 'New sale form: date shortened to Today, a tequila chosen with the search field, its stock, quantity, the minimum price picked from minimum, recommended and maximum, a mobile wallet as payment method, and a sticky bottom bar with the total and the Save sale button.',
           },
           {
-            src: '/projects/melibar/v2/invoice-read.webp',
+            src: '/projects/melibar/v3/invoice-read.webp',
             caption: 'Purchase from a receipt',
             alt: 'New purchase after reading the receipt photo: supplier, date and payment method filled in, and each receipt line, such as AGUARD SIERRA 750, matched to a catalog product with its quantity and cost.',
           },
           {
-            src: '/projects/melibar/v2/invoice.webp',
+            src: '/projects/melibar/v3/invoice.webp',
             caption: 'Saved receipt',
             alt: 'Saved receipt with the photo, the supplier, the date and the three products bought with their unit cost and total.',
           },
           {
-            src: '/projects/melibar/v2/products.webp',
+            src: '/projects/melibar/v3/products.webp',
             caption: 'Products',
             alt: 'Product list with In stock and By order tabs, category filters, average cost, minimum and recommended price and a green, yellow or red stock badge.',
           },
           {
-            src: '/projects/melibar/v2/new-product.webp',
+            src: '/projects/melibar/v3/new-product.webp',
             caption: 'New product',
             alt: 'New product form: once the cost is typed, the app suggests minimum, recommended and maximum prices from the category. A checkbox marks it as sold by order only.',
           },
           {
-            src: '/projects/melibar/v2/movements.webp',
+            src: '/projects/melibar/v3/movements.webp',
             caption: 'Movements',
             alt: 'Movement history with tab, customer and order totals, filters by type, month and product, and purchases and sales with their customer and delivery.',
           },
           {
-            src: '/projects/melibar/v2/customers.webp',
+            src: '/projects/melibar/v3/customers.webp',
             caption: 'Customers',
             alt: 'Customer list sorted by how often they buy, with each one’s number of purchases, total spent and last purchase date.',
           },
           {
-            src: '/projects/melibar/v2/customer.webp',
+            src: '/projects/melibar/v3/customer.webp',
             caption: 'Customer page',
             alt: 'A customer’s page with total spent, how often she buys and what she buys most, and her history with the delivery address and buttons to send it to the courier and open it in Maps.',
           },
           {
-            src: '/projects/melibar/v2/debts.webp',
+            src: '/projects/melibar/v3/debts.webp',
             caption: 'Customer tabs',
             alt: 'Customer tabs: total owed and a list of customers with what they owe, since when, and a button to mark it paid.',
           },
           {
-            src: '/projects/melibar/v2/orders.webp',
+            src: '/projects/melibar/v3/orders.webp',
             caption: 'Orders',
-            alt: 'Active orders by customer, each with several products, due date, total, advance payment and buttons to mark it sourced, deliver it or cancel it.',
+            alt: 'Active orders by customer, each with several products, due date, total and advance payment, a single button for the next step, Sourced or Deliver, and a menu with the other actions.',
           },
           {
-            src: '/projects/melibar/v2/shopping-list.webp',
+            src: '/projects/melibar/v3/shopping-list.webp',
             caption: 'Shopping list',
             alt: 'Shopping list built automatically from what orders still need and what ran out, with the customer who asked for it, editable quantities and buttons to share it and save the purchase.',
           },
           {
-            src: '/projects/melibar/v2/metrics.webp',
+            src: '/projects/melibar/v3/metrics.webp',
             caption: 'Metrics',
             alt: 'Monthly metrics: sales, cost of goods sold, deliveries, profit and margin, units, losses and advances received, and a chart of sales by month.',
           },
@@ -405,12 +405,12 @@ const en = {
       ],
       cover: [
         {
-          src: '/projects/melibar/v2/home-dark.webp',
+          src: '/projects/melibar/v3/home-dark.webp',
           alt:
             'Melibar home screen in the dark theme: sale and purchase buttons, monthly sales and order and stock alerts.',
         },
         {
-          src: '/projects/melibar/v2/home.webp',
+          src: '/projects/melibar/v3/home.webp',
           alt: 'The same home screen in the cream light theme.',
         },
       ],
@@ -528,12 +528,12 @@ const en = {
           ],
           images: [
             {
-              src: '/projects/melibar/v2/login-dark.webp',
+              src: '/projects/melibar/v3/login-dark.webp',
               alt:
                 'Sign-in screen in the dark theme, with the brand seal in cream on a near-black background.',
             },
             {
-              src: '/projects/melibar/v2/sale-dark.webp',
+              src: '/projects/melibar/v3/sale-dark.webp',
               alt:
                 'New sale form in the dark theme, with the recommended price and payment method selected.',
             },
