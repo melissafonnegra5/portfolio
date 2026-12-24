@@ -182,7 +182,7 @@ export default async function Image({ params }) {
             transform: 'rotate(-3deg)',
           }}
         >
-          {t.hero.note[0]}
+          {t.about.facts[0].detail}
         </div>
       </div>
     </div>,

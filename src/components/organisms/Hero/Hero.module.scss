@@ -103,9 +103,9 @@
   position: relative;
   justify-self: end;
   width: min(100%, 400px);
-  // The file name sits above the frame, so the frame itself lines up with
-  // the top of the name
-  margin-top: calc(-1 * (#{$text-sm} + #{$space-2}));
+  // In Inspect mode the file name sits above the frame, so the frame
+  // itself still lines up with the top of the name
+  margin-top: $space-2;
 
   @include down($bp-md) {
     justify-self: center;
@@ -115,11 +115,16 @@
 }
 
 .fileName {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
   display: block;
   margin-bottom: $space-2;
   font-size: $text-sm;
   color: $select;
   line-height: 1;
+
+  @include inspect-only;
 }
 
 .selection {
@@ -165,6 +170,8 @@
   color: $on-accent;
   background: $select;
   border-radius: $radius;
+
+  @include inspect-only;
 }
 
 .w {
@@ -187,35 +194,8 @@
 .cursor {
   top: 100%;
   left: 100%;
-}
 
-// ===== FigJam sticky note =====
-// .stage prefix: wins over the atom's position: relative
-.stage .sticky {
-  position: absolute;
-  bottom: $space-8;
-  left: -$space-8;
-  z-index: 4;
-  width: 210px;
-  transform: rotate(-3deg);
-
-  p + p {
-    margin-top: $space-2;
-  }
-
-  @include down($bp-lg) {
-    left: -$space-6;
-  }
-
-  // On small screens the note goes below the photo instead of covering it
-  @include down($bp-md) {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    width: min(100%, 260px);
-    margin: $space-7 auto 0;
-    transform: rotate(-2deg);
-  }
+  @include inspect-only;
 }
 
 // ===== Load sequence: one orchestrated moment =====
@@ -246,11 +226,6 @@
   100% { top: 100%; left: 100%; opacity: 1; }
 }
 
-@keyframes stick {
-  from { opacity: 0; transform: translateY(-14px) rotate(2deg) scale(1.05); }
-  to { opacity: 1; transform: rotate(-3deg); }
-}
-
 @keyframes count-w {
   from { --w: 0; }
 }
@@ -266,10 +241,6 @@
 
   .selection::before {
     animation: draw 700ms $ease-out 200ms both;
-  }
-
-  .sticky {
-    animation: stick 500ms $ease-out 1150ms both;
   }
 
   .image {

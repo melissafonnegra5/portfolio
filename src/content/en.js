@@ -56,14 +56,22 @@ const en = {
     inspectOn:
       'Inspect mode on. Hover or Tab through the page to see each component. Press Escape to exit.',
     switchLang: { short: 'ES', label: 'Versión en español', href: '/', lang: 'es' },
+    contact: 'Contact',
+    preferences: 'Display preferences',
+    caseStudy: {
+      outcome: 'Outcome',
+      toc: 'On this page',
+      top: 'Back to top',
+      pager: 'More projects',
+      next: 'Next: {title}',
+    },
   },
 
   nav: [
     { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
-    { id: 'contact', label: 'Contact' },
   ],
 
   hero: {
@@ -72,8 +80,7 @@ const en = {
     secondary: 'Get in touch',
     photoAlt:
       'Melissa Fonnegra Zapata, wearing glasses and a T-shirt, arms crossed against a gray background.',
-    note: ['6+ years of experience, at Dentsu since 2020.', 'Based in Bello, Antioquia, Colombia.'],
-    hint: 'Turn on “Inspect” in the menu and explore the page like a Figma file: you’ll see each component’s name, size and spacing.',
+    hint: 'Turn on Inspect to see how each part is built.',
   },
 
   about: {
@@ -85,13 +92,12 @@ const en = {
     ],
     facts: [
       {
-        term: 'Focus',
-        detail:
-          'Pixel-perfect front-end builds with Atomic Design, headless Drupal with React and Next.js, and AWS migrations and deployments.',
+        term: 'Experience',
+        detail: '6+ years, at Dentsu since 2020.',
       },
       {
-        term: 'Industries',
-        detail: 'Banking and finance, healthcare, retail and consumer goods, construction and technology.',
+        term: 'Location',
+        detail: 'Bello, Antioquia (Colombia).',
       },
       {
         term: 'Education',
@@ -107,7 +113,6 @@ const en = {
 
   strengths: {
     title: 'How I work',
-    lead: 'The technical side is half of my job. The other half is how I work with people, how I organize myself and how I take ownership of what I do.',
     values: 'Honesty, respect and responsibility define me.',
     items: [
       {
@@ -123,16 +128,8 @@ const en = {
         text: 'I talk directly with clients: I understand what they need and explain technical solutions in plain words.',
       },
       {
-        title: 'Teamwork',
-        text: 'I build good relationships with the people I work with, and I like the team moving forward together.',
-      },
-      {
         title: 'Commitment & initiative',
         text: 'I deliver on what I agree to, suggest improvements and analyze each problem before solving it.',
-      },
-      {
-        title: 'Fast learner',
-        text: 'I learn quickly and always look to grow. Right now, for example, I’m improving my spoken English.',
       },
     ],
   },
@@ -197,6 +194,8 @@ const en = {
     workTitle: 'At Dentsu',
     stackLabel: 'Technologies at Dentsu',
     filterLabel: 'Filter by industry',
+    showAll: 'See {n} more brands',
+    hideAll: 'Hide brands',
     countOne: '1 project',
     countMany: '{n} projects',
     nudge: { name: 'You', chat: 'Try a filter' },
@@ -224,6 +223,8 @@ const en = {
         prev: 'Previous screenshot',
         next: 'Next screenshot',
         count: '{n} of {total}',
+        range: '{from}–{to} of {total}',
+        hint: 'Use the left and right arrow keys to browse the screenshots and Enter to enlarge one.',
       },
     },
     personal: [
@@ -344,18 +345,18 @@ const en = {
     ],
     brands: [
       { name: 'Famisanar', type: 'Website', sector: 'salud' },
-      { name: 'Nueva EPS', type: 'Website', sector: 'salud', url: 'https://nuevaeps.com.co/' },
+      { name: 'Nueva EPS', type: 'Website', sector: 'salud', url: 'https://nuevaeps.com.co/', featured: true },
       { name: 'Colsubsidio Salud', type: 'Website', sector: 'salud', url: 'https://salud.colsubsidio.com/' },
       { name: 'Banesco Panamá', type: 'Website', sector: 'finanzas' },
       { name: 'Ban100', type: 'Website', sector: 'finanzas', url: 'https://www.ban100.com.co/' },
       { name: 'Credivalores', type: 'Website', sector: 'finanzas' },
-      { name: 'Mastercard', type: 'Loyalty campaigns', sector: 'finanzas' },
-      { name: 'Diageo', type: 'Promotional landing pages', sector: 'consumo' },
+      { name: 'Mastercard', type: 'Loyalty campaigns', sector: 'finanzas', featured: true },
+      { name: 'Diageo', type: 'Promotional landing pages', sector: 'consumo', featured: true },
       { name: 'FLA', type: 'Barú landing page', sector: 'consumo' },
       { name: 'Haceb Servicio', type: 'Website', sector: 'consumo' },
       { name: 'Haceb Blog', type: 'Website', sector: 'consumo' },
       { name: 'Línea Directa', type: 'Web app', sector: 'consumo' },
-      { name: 'Colsubsidio.com', type: 'Website', sector: 'corporativo', url: 'https://www.colsubsidio.com/' },
+      { name: 'Colsubsidio.com', type: 'Website', sector: 'corporativo', url: 'https://www.colsubsidio.com/', featured: true },
       { name: 'Colsubsidio Teatro', type: 'Website', sector: 'corporativo', url: 'https://www.teatrocolsubsidio.com/' },
       { name: 'Constructora Bolívar', type: 'Website', sector: 'corporativo' },
       { name: 'Londoño Gómez', type: 'Website', sector: 'corporativo', url: 'https://londonogomez.com/' },
@@ -378,6 +379,11 @@ const en = {
       title: 'Melibar',
       lead:
         'The web app I use to run my small liquor business. It replaced a spreadsheet that was already giving wrong numbers, and today I use it every day on my phone to log sales, orders and deliveries, and to enter purchases just by taking a photo of the receipt.',
+      outcome: [
+        'In daily use, installed as an app on my iPhone.',
+        'A sale is logged in seconds, and a purchase from a photo of the receipt that AI reads and I review.',
+        '449 automated tests and $0 in services.',
+      ],
       factsLabel: 'Project facts',
       facts: [
         {
@@ -462,16 +468,27 @@ const en = {
           type: 'notes',
           lead:
             'For each decision I compared options and kept the simplest one that met the goals.',
+          featured: 3,
           items: [
-            {
-              title: 'Next.js and Supabase',
-              text:
-                'I compared Firebase and an app on top of Google Sheets. I chose Supabase because a relational database makes monthly sums and average cost natural, and its free plan is enough.',
-            },
             {
               title: 'Calculate, don’t store',
               text:
                 'Stock, cost and profit are never stored: they’re calculated from the movements. If I fix an old purchase, the profit of later sales updates on its own.',
+            },
+            {
+              title: 'The AI proposes, I decide',
+              text:
+                'Gemini reads the receipt photo and answers in JSON that follows a schema, and the server checks every line against my catalog before showing it. The result is a draft: nothing is saved until I review it. The API key lives only on the server.',
+            },
+            {
+              title: 'Row-level security',
+              text:
+                'Every table has Row Level Security policies: the database only returns and accepts the signed-in user’s data.',
+            },
+            {
+              title: 'Next.js and Supabase',
+              text:
+                'I compared Firebase and an app on top of Google Sheets. I chose Supabase because a relational database makes monthly sums and average cost natural, and its free plan is enough.',
             },
             {
               title: 'Short sales, complete orders and purchases',
@@ -482,16 +499,6 @@ const en = {
               title: 'Suggested prices',
               text:
                 'Each category has a minimum, recommended and maximum markup. Once I type the cost, the app suggests all three prices rounded to the thousand, and I can edit them.',
-            },
-            {
-              title: 'Row-level security',
-              text:
-                'Every table has Row Level Security policies: the database only returns and accepts the signed-in user’s data.',
-            },
-            {
-              title: 'The AI proposes, I decide',
-              text:
-                'Gemini reads the receipt photo and answers in JSON that follows a schema, and the server checks every line against my catalog before showing it. The result is a draft: nothing is saved until I review it. The API key lives only on the server.',
             },
             {
               title: 'Never delete data',
@@ -633,6 +640,8 @@ const en = {
     lead: 'My work at Dentsu and the education that brought me here.',
     workTitle: 'Work experience',
     studyTitle: 'Education',
+    more: 'See {n} more achievements',
+    less: 'See less',
     items: [
       {
         id: 'poli',
@@ -653,13 +662,13 @@ const en = {
           'I build, lay out and maintain corporate websites, web apps and promotional landing pages for leading brands, with high technical and visual standards.',
         highlights: [
           'I lead projects, mentor new teammates and work directly with clients.',
-          'Decoupled architecture: Drupal 8 to 11 back ends integrated with React and Next.js front ends.',
           'Moved a family compensation fund’s portal from Pantheon to AWS (Drupal 10 → 11): code, configuration and 100+ content items, without clashing with existing content.',
+          'Decoupled architecture: Drupal 8 to 11 back ends integrated with React and Next.js front ends.',
           'Pixel-perfect translation of Figma prototypes (Dev Mode, variables and tokens) into code with Atomic Design.',
-          'ES6+ JavaScript components: dynamic filters, simulators, calculators and breadcrumbs.',
           'WCAG 2.1 accessibility, technical SEO and tagging plans to measure conversions.',
-          'AI-assisted development to build layouts, refactor and fix issues faster.',
           'Troubleshooting production issues and integrations, such as site search and corporate sign-in (SSO), with technical guides for the team.',
+          'ES6+ JavaScript components: dynamic filters, simulators, calculators and breadcrumbs.',
+          'AI-assisted development to build layouts, refactor and fix issues faster.',
         ],
       },
       {
@@ -698,6 +707,9 @@ const en = {
     title: "Let's talk",
     lead: 'Have a frontend role, a project, or want to talk headless Drupal? Write to me.',
     newTab: ' (opens in a new tab)',
+    copy: 'Copy email',
+    copied: 'Email copied',
+    copyError: 'Couldn’t copy. Select the email to copy it.',
     madeWith: 'Designed and built by me with Next.js, SASS and Atomic Design.',
   },
 };

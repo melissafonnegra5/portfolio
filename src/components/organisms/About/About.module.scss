@@ -27,36 +27,87 @@
   }
 }
 
+// Key facts: a flat, readable list, each term over its detail
 .facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-5;
-  padding-top: $space-3;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-3;
 
-  @include down($bp-sm) {
-    grid-template-columns: 1fr;
+  // Full width below lg: two columns
+  @include between($bp-sm, $bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-// FigJam notes, each stuck at a different angle; they straighten on hover
 .fact {
-  transform: rotate(var(--tilt, 0deg));
-  transition: transform $duration $ease-out;
+  padding: $space-4 $space-5;
+  background: $surface;
+  border-left: 3px solid $select;
+  border-radius: $radius;
 
-  &:nth-child(1) { --tilt: -2deg; }
-  &:nth-child(2) { --tilt: 1.5deg; }
-  &:nth-child(3) { --tilt: 1deg; }
-  &:nth-child(4) { --tilt: -1.5deg; }
-
-  @include hover {
-    transform: rotate(0) translateY(-3px);
+  @include contrast {
+    outline: 1.5px solid $ink;
   }
 
   dt {
+    font-size: $text-sm;
     font-weight: 700;
+    color: $ink-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   dd {
     margin-top: $space-1;
+    line-height: 1.45;
   }
+}
+
+.how {
+  margin-top: $space-7;
+  padding-top: $space-6;
+  border-top: 1px solid $line;
+}
+
+.howTitle {
+  font-size: $text-lg;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: $space-5;
+}
+
+.howList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4 $space-7;
+
+  @include down($bp-md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  li {
+    position: relative;
+    max-width: $measure;
+    padding-left: $space-5;
+    color: $ink-muted;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 8px;
+      height: 1.5px;
+      background: $select;
+    }
+  }
+
+  strong {
+    color: $ink;
+  }
+}
+
+.values {
+  margin-top: $space-5;
+  font-weight: 600;
 }

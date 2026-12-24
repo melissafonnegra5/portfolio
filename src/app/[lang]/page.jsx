@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/organisms/Navbar';
 import Hero from '@/components/organisms/Hero';
 import About from '@/components/organisms/About';
-import Strengths from '@/components/organisms/Strengths';
 import Skills from '@/components/organisms/Skills';
 import Projects from '@/components/organisms/Projects';
 import Experience from '@/components/organisms/Experience';
@@ -28,10 +27,9 @@ export default async function Home({ params }) {
           id={ids.home}
           t={{ ...t.hero, primaryHref: `#${ids.projects}`, secondaryHref: `#${ids.contact}` }}
         />
-        <About id={ids.about} t={t.about} />
-        <Strengths id={ids.strengths} t={t.strengths} />
-        <Skills id={ids.skills} t={t.skills} />
+        <About id={ids.about} t={t.about} how={{ ...t.strengths, id: ids.strengths }} />
         <Projects id={ids.projects} t={t.projects} />
+        <Skills id={ids.skills} t={t.skills} />
         <Experience id={ids.experience} t={t.experience} />
       </main>
       <Contact id={ids.contact} t={t.contact} />

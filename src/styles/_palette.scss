@@ -17,12 +17,7 @@
   --on-color: #1d1d21;
   --cursor: #14ae5c;
   --cursor-alt: #ff9b3d;
-  --sticky: #ffe27a;
-  --sticky-green: #b8ecc4;
-  --sticky-pink: #ffc8ea;
-  --sticky-blue: #c4e3ff;
   --dot: #c6c6cc;
-  --clip: #8a8a94;
   --shadow: rgba(0, 0, 0, 0.3);
   --night: #1d1d21;
   --night-text: #ffffff;
@@ -48,12 +43,7 @@
   --on-ink: #151518;
   --on-accent: #0b1220;
   --on-color: #1d1d21;
-  --sticky: #f2d36b;
-  --sticky-green: #9fdcb0;
-  --sticky-pink: #f2b3dc;
-  --sticky-blue: #a9d1f7;
   --dot: #2c2c33;
-  --clip: #a0a0aa;
   --shadow: rgba(0, 0, 0, 0.6);
   --night: #0c0c0e;
   --night-text: #ffffff;
@@ -65,14 +55,9 @@
   color-scheme: dark;
 }
 
-// High contrast keeps the sticky colors saturated (not paler) with a black
-// outline; black text stays above 10:1 on all of them.
+// High contrast: pure black and white, outlines instead of shadows.
 @mixin contrast-shared {
   --on-color: #000000;
-  --sticky: #ffd60a;
-  --sticky-green: #5fd17a;
-  --sticky-pink: #ff8fd0;
-  --sticky-blue: #74b9ff;
   --dot: transparent;
   --shadow: transparent;
   --night-text: #ffffff;
@@ -96,7 +81,6 @@
   --component: #5a00c8;
   --on-ink: #ffffff;
   --on-accent: #ffffff;
-  --clip: #000000;
   --night: #000000;
 }
 
@@ -114,6 +98,5 @@
   --component: #d0b3ff;
   --on-ink: #000000;
   --on-accent: #000000;
-  --clip: #ffffff;
   --night: #000000;
 }

@@ -2,15 +2,22 @@
 @use 'mixins' as *;
 
 .frame {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: $space-2;
 }
 
+// The layer name, above the frame without taking room, only in Inspect mode
 .name {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: $space-2;
   font-size: $text-sm;
   color: $ink-muted;
   line-height: 1;
+
+  @include inspect-only;
 }
 
 .body {

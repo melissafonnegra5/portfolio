@@ -12,6 +12,12 @@
   }
 }
 
+@mixin between($from, $to) {
+  @media (min-width: $from) and (max-width: ($to - 1px)) {
+    @content;
+  }
+}
+
 @mixin motion {
   @media (prefers-reduced-motion: no-preference) {
     @content;
@@ -84,6 +90,55 @@
   @media (prefers-contrast: more) {
     :global(html:not([data-contrast])) & {
       @content;
+    }
+  }
+}
+
+// Figma decorations (layer names, cursors, sizes): only in Inspect mode,
+// so the default view stays quiet
+@mixin inspect-only {
+  :global(html:not([data-inspect='on'])) & {
+    display: none;
+  }
+}
+
+// A label that is visually hidden until its button is hovered or focused,
+// then shows below it as a tooltip. Escape hides it (data-tip='off', see
+// lib/tooltip.js). The button needs position: relative.
+@mixin tooltip-shown {
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  width: auto;
+  height: auto;
+  padding: $space-1 $space-3;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  font-size: $text-sm;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $on-ink;
+  background: $ink;
+  border-radius: $radius;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+@mixin tooltip-label {
+  @include visually-hidden;
+
+  :focus-visible > &:not(:where([data-tip='off'] > *)) {
+    @include tooltip-shown;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :hover > &:not(:where([data-tip='off'] > *)) {
+      @include tooltip-shown;
     }
   }
 }

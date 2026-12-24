@@ -56,14 +56,22 @@ const es = {
     inspectOn:
       'Modo inspección activado. Pasa el mouse o navega con Tab para ver cada componente. Pulsa Escape para salir.',
     switchLang: { short: 'EN', label: 'English version', href: '/en', lang: 'en' },
+    contact: 'Contacto',
+    preferences: 'Preferencias de visualización',
+    caseStudy: {
+      outcome: 'Resultado',
+      toc: 'En esta página',
+      top: 'Volver arriba',
+      pager: 'Más proyectos',
+      next: 'Siguiente: {title}',
+    },
   },
 
   nav: [
     { id: 'about', label: 'Sobre mí' },
-    { id: 'skills', label: 'Habilidades' },
     { id: 'projects', label: 'Proyectos' },
+    { id: 'skills', label: 'Habilidades' },
     { id: 'experience', label: 'Trayectoria' },
-    { id: 'contact', label: 'Contacto' },
   ],
 
   hero: {
@@ -72,8 +80,7 @@ const es = {
     secondary: 'Escríbeme',
     photoAlt:
       'Melissa Fonnegra Zapata, con gafas y camiseta, de brazos cruzados frente a un fondo gris.',
-    note: ['Más de 6 años de experiencia, en Dentsu desde 2020.', 'Vivo en Bello, Antioquia.'],
-    hint: 'Activa “Inspeccionar” en el menú y recorre la página como un archivo de Figma: verás el nombre, las medidas y los espacios de cada componente.',
+    hint: 'Activa Inspeccionar para ver cómo está hecha cada parte.',
   },
 
   about: {
@@ -85,13 +92,12 @@ const es = {
     ],
     facts: [
       {
-        term: 'Enfoque',
-        detail:
-          'Maquetación pixel-perfect con Atomic Design, Drupal headless con React y Next.js, y migraciones y despliegues en AWS.',
+        term: 'Experiencia',
+        detail: 'Más de 6 años, en Dentsu desde 2020.',
       },
       {
-        term: 'Sectores',
-        detail: 'Banca y finanzas, salud, retail y consumo masivo, construcción y tecnología.',
+        term: 'Ubicación',
+        detail: 'Bello, Antioquia (Colombia).',
       },
       {
         term: 'Formación',
@@ -107,7 +113,6 @@ const es = {
 
   strengths: {
     title: 'Cómo trabajo',
-    lead: 'Lo técnico es la mitad de mi trabajo. La otra mitad es cómo me relaciono con las personas, cómo me organizo y cómo respondo por lo que hago.',
     values: 'Me definen la honestidad, el respeto y la responsabilidad.',
     items: [
       {
@@ -123,16 +128,8 @@ const es = {
         text: 'Hablo directamente con los clientes: entiendo lo que necesitan y les explico las soluciones técnicas en palabras sencillas.',
       },
       {
-        title: 'Trabajo en equipo',
-        text: 'Construyo buenas relaciones con las personas con las que trabajo y me gusta que el equipo avance junto.',
-      },
-      {
         title: 'Compromiso e iniciativa',
         text: 'Cumplo lo que acuerdo, propongo mejoras y analizo cada problema antes de resolverlo.',
-      },
-      {
-        title: 'Aprendizaje rápido',
-        text: 'Aprendo rápido y busco progresar siempre. Hoy, por ejemplo, estoy mejorando mi inglés hablado.',
       },
     ],
   },
@@ -197,6 +194,8 @@ const es = {
     workTitle: 'En Dentsu',
     stackLabel: 'Tecnologías en Dentsu',
     filterLabel: 'Filtrar por sector',
+    showAll: 'Ver {n} marcas más',
+    hideAll: 'Ocultar marcas',
     countOne: '1 proyecto',
     countMany: '{n} proyectos',
     nudge: { name: 'Tú', chat: 'Prueba un filtro' },
@@ -224,6 +223,8 @@ const es = {
         prev: 'Captura anterior',
         next: 'Captura siguiente',
         count: '{n} de {total}',
+        range: '{from}–{to} de {total}',
+        hint: 'Usa las flechas izquierda y derecha para recorrer las capturas y Enter para ampliarlas.',
       },
     },
     personal: [
@@ -344,18 +345,18 @@ const es = {
     ],
     brands: [
       { name: 'Famisanar', type: 'Portal web', sector: 'salud' },
-      { name: 'Nueva EPS', type: 'Portal web', sector: 'salud', url: 'https://nuevaeps.com.co/' },
+      { name: 'Nueva EPS', type: 'Portal web', sector: 'salud', url: 'https://nuevaeps.com.co/', featured: true },
       { name: 'Colsubsidio Salud', type: 'Portal web', sector: 'salud', url: 'https://salud.colsubsidio.com/' },
       { name: 'Banesco Panamá', type: 'Portal web', sector: 'finanzas' },
       { name: 'Ban100', type: 'Portal web', sector: 'finanzas', url: 'https://www.ban100.com.co/' },
       { name: 'Credivalores', type: 'Portal web', sector: 'finanzas' },
-      { name: 'Mastercard', type: 'Campañas de fidelización', sector: 'finanzas' },
-      { name: 'Diageo', type: 'Landings promocionales', sector: 'consumo' },
+      { name: 'Mastercard', type: 'Campañas de fidelización', sector: 'finanzas', featured: true },
+      { name: 'Diageo', type: 'Landings promocionales', sector: 'consumo', featured: true },
       { name: 'FLA', type: 'Landing Barú', sector: 'consumo' },
       { name: 'Haceb Servicio', type: 'Portal web', sector: 'consumo' },
       { name: 'Haceb Blog', type: 'Portal web', sector: 'consumo' },
       { name: 'Línea Directa', type: 'Aplicación web', sector: 'consumo' },
-      { name: 'Colsubsidio.com', type: 'Portal web', sector: 'corporativo', url: 'https://www.colsubsidio.com/' },
+      { name: 'Colsubsidio.com', type: 'Portal web', sector: 'corporativo', url: 'https://www.colsubsidio.com/', featured: true },
       { name: 'Colsubsidio Teatro', type: 'Portal web', sector: 'corporativo', url: 'https://www.teatrocolsubsidio.com/' },
       { name: 'Constructora Bolívar', type: 'Portal web', sector: 'corporativo' },
       { name: 'Londoño Gómez', type: 'Portal web', sector: 'corporativo', url: 'https://londonogomez.com/' },
@@ -378,6 +379,11 @@ const es = {
       title: 'Melibar',
       lead:
         'La app web con la que llevo mi emprendimiento de licores. Reemplazó un Excel que ya daba números equivocados, y hoy la uso todos los días desde el celular para registrar ventas, encargos y domicilios, y para cargar las compras con solo tomarle una foto a la factura.',
+      outcome: [
+        'En uso diario, instalada como app en mi iPhone.',
+        'Una venta se registra en segundos, y una compra, con la foto de la factura que lee la IA y yo reviso.',
+        '449 pruebas automatizadas y $0 en servicios.',
+      ],
       factsLabel: 'Datos del proyecto',
       facts: [
         {
@@ -462,16 +468,27 @@ const es = {
           type: 'notes',
           lead:
             'Para cada decisión comparé opciones y me quedé con la más simple que cumpliera los objetivos.',
+          featured: 3,
           items: [
-            {
-              title: 'Next.js y Supabase',
-              text:
-                'Comparé Firebase y una app sobre Google Sheets. Elegí Supabase porque una base de datos relacional hace naturales las sumas por mes y el costo promedio, y su plan gratuito alcanza.',
-            },
             {
               title: 'Calcular, no guardar',
               text:
                 'El stock, el costo y la ganancia nunca se guardan: se calculan a partir de los movimientos. Si corrijo una compra vieja, las ganancias de las ventas posteriores se corrigen solas.',
+            },
+            {
+              title: 'La IA propone, yo decido',
+              text:
+                'Gemini lee la foto de la factura con una respuesta en JSON que sigue un esquema, y el servidor valida cada línea contra mi catálogo antes de mostrarla. El resultado es un borrador: nada se guarda hasta que lo reviso. La clave de la API vive solo en el servidor.',
+            },
+            {
+              title: 'Seguridad por fila',
+              text:
+                'Cada tabla tiene políticas de Row Level Security: la base de datos solo entrega y acepta los datos de quien inició sesión.',
+            },
+            {
+              title: 'Next.js y Supabase',
+              text:
+                'Comparé Firebase y una app sobre Google Sheets. Elegí Supabase porque una base de datos relacional hace naturales las sumas por mes y el costo promedio, y su plan gratuito alcanza.',
             },
             {
               title: 'Ventas cortas, encargos y compras completos',
@@ -482,16 +499,6 @@ const es = {
               title: 'Precios sugeridos',
               text:
                 'Cada categoría tiene un recargo mínimo, recomendado y máximo. Al escribir el costo, la app propone los tres precios redondeados a miles, y los puedo editar.',
-            },
-            {
-              title: 'Seguridad por fila',
-              text:
-                'Cada tabla tiene políticas de Row Level Security: la base de datos solo entrega y acepta los datos de quien inició sesión.',
-            },
-            {
-              title: 'La IA propone, yo decido',
-              text:
-                'Gemini lee la foto de la factura con una respuesta en JSON que sigue un esquema, y el servidor valida cada línea contra mi catálogo antes de mostrarla. El resultado es un borrador: nada se guarda hasta que lo reviso. La clave de la API vive solo en el servidor.',
             },
             {
               title: 'Nunca borrar datos',
@@ -632,6 +639,8 @@ const es = {
     lead: 'Mi trabajo en Dentsu y la formación que me trajo hasta aquí.',
     workTitle: 'Experiencia laboral',
     studyTitle: 'Formación',
+    more: 'Ver {n} logros más',
+    less: 'Ver menos',
     items: [
       {
         id: 'poli',
@@ -652,13 +661,13 @@ const es = {
           'Construyo, maqueto y mantengo portales corporativos, aplicaciones web y landing pages promocionales para marcas líderes, con alta exigencia técnica y visual.',
         highlights: [
           'Lidero proyectos, acompaño a las personas nuevas del equipo y hablo directamente con los clientes.',
-          'Arquitectura desacoplada: backends en Drupal 8 a 11 integrados con interfaces en React y Next.js.',
           'Migración del portal de una caja de compensación de Pantheon a AWS (Drupal 10 → 11): código, configuración y más de 100 contenidos, sin chocar con lo que ya existía.',
+          'Arquitectura desacoplada: backends en Drupal 8 a 11 integrados con interfaces en React y Next.js.',
           'Traslado pixel-perfect de prototipos en Figma (Dev Mode, variables y tokens) a código con Atomic Design.',
-          'Componentes en JavaScript ES6+: filtros dinámicos, simuladores, calculadoras y breadcrumbs.',
           'Accesibilidad WCAG 2.1, SEO técnico y planes de taggeo para medir conversiones.',
-          'Desarrollo asistido por IA para maquetar, refactorizar y resolver incidencias más rápido.',
           'Diagnóstico de incidencias en producción e integraciones, como la búsqueda del sitio y el inicio de sesión corporativo (SSO), con guías técnicas para el equipo.',
+          'Componentes en JavaScript ES6+: filtros dinámicos, simuladores, calculadoras y breadcrumbs.',
+          'Desarrollo asistido por IA para maquetar, refactorizar y resolver incidencias más rápido.',
         ],
       },
       {
@@ -697,6 +706,9 @@ const es = {
     title: 'Hablemos',
     lead: '¿Tienes una vacante frontend, un proyecto o quieres hablar de Drupal headless? Escríbeme.',
     newTab: ' (se abre en una pestaña nueva)',
+    copy: 'Copiar correo',
+    copied: 'Correo copiado',
+    copyError: 'No se pudo copiar. Selecciona el correo para copiarlo.',
     madeWith: 'Diseñado y desarrollado por mí con Next.js, SASS y Atomic Design.',
   },
 };

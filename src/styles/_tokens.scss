@@ -17,15 +17,10 @@ $component: var(--component);
 $on-ink: var(--on-ink);
 $on-accent: var(--on-accent);
 $on-color: var(--on-color);
-// Multiplayer and FigJam: collaborator cursor colors and sticky notes
+// Multiplayer: collaborator cursor colors
 $cursor: var(--cursor);
 $cursor-alt: var(--cursor-alt);
-$sticky: var(--sticky);
-$sticky-green: var(--sticky-green);
-$sticky-pink: var(--sticky-pink);
-$sticky-blue: var(--sticky-blue);
 $dot: var(--dot);
-$clip: var(--clip);
 $shadow: var(--shadow);
 // Dark footer
 $night: var(--night);
@@ -81,6 +76,8 @@ $duration-fast: 150ms;
 $duration: 300ms;
 
 // ===== Breakpoints =====
+$bp-xs: 400px;
+$bp-phone: 480px;
 $bp-sm: 600px;
 $bp-md: 820px;
 $bp-lg: 1040px;

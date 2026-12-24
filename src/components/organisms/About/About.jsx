@@ -1,11 +1,15 @@
-import StickyNote from '@/components/atoms/StickyNote';
 import Section from '@/components/templates/Section';
 import styles from './About.module.scss';
 
-const colors = ['yellow', 'green', 'pink', 'blue'];
-
-/** @param {{ t: Record<string, any>, id: string }} props */
-export default function About({ t, id }) {
+/**
+ * Story, key facts and, condensed, how she works with people.
+ * @param {{
+ *   t: Record<string, any>,
+ *   id: string,
+ *   how: { id: string, title: string, values: string, items: { title: string, text: string }[] },
+ * }} props
+ */
+export default function About({ t, id, how }) {
   return (
     <Section id={id} title={t.title} component="organisms/About">
       <div className={styles.grid}>
@@ -15,14 +19,28 @@ export default function About({ t, id }) {
           ))}
         </div>
 
-        <dl className={styles.facts}>
-          {t.facts.map((fact, i) => (
-            <StickyNote key={fact.term} color={colors[i % colors.length]} className={styles.fact}>
+        <dl className={styles.facts} data-component="molecules/KeyFacts">
+          {t.facts.map((fact) => (
+            <div key={fact.term} className={styles.fact}>
               <dt>{fact.term}</dt>
               <dd>{fact.detail}</dd>
-            </StickyNote>
+            </div>
           ))}
         </dl>
+      </div>
+
+      <div className={styles.how} data-component="molecules/HowIWork">
+        <h3 id={how.id} className={styles.howTitle}>
+          {how.title}
+        </h3>
+        <ul className={styles.howList}>
+          {how.items.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}.</strong> {item.text}
+            </li>
+          ))}
+        </ul>
+        <p className={styles.values}>{how.values}</p>
       </div>
     </Section>
   );

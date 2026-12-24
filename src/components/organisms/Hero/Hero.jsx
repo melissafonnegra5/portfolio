@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Button from '@/components/atoms/Button';
 import Cursor from '@/components/atoms/Cursor';
 import Icon from '@/components/atoms/Icon';
-import StickyNote from '@/components/atoms/StickyNote';
 import styles from './Hero.module.scss';
 
 /** @param {{ t: Record<string, any>, id: string }} props */
@@ -61,12 +60,6 @@ export default function Hero({ t, id }) {
               <span className={styles.w} /> × <span className={styles.h} />
             </span>
           </figure>
-
-          <StickyNote className={styles.sticky}>
-            {t.note.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </StickyNote>
         </div>
       </div>
     </section>
