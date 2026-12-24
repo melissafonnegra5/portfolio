@@ -1,18 +1,18 @@
 import PhoneFrame from '@/components/atoms/PhoneFrame';
-import StickyNote from '@/components/atoms/StickyNote';
 import styles from './CaseHero.module.scss';
 
-const colors = ['yellow', 'green', 'pink', 'blue'];
-
 /**
- * Top of a case study: way back, title, summary, quick facts and two phones.
+ * Top of a case study: way back, title, summary, the outcome in three
+ * lines, quick facts and two phones.
  * @param {{
  *   t: { back: string, eyebrow: string, title: string, lead: string, factsLabel: string,
- *     facts: { term: string, detail: string }[], cover: { src: string, alt: string }[] },
+ *     outcome: string[], facts: { term: string, detail: string }[],
+ *     cover: { src: string, alt: string }[] },
+ *   outcomeTitle: string,
  *   backHref: string,
  * }} props
  */
-export default function CaseHero({ t, backHref }) {
+export default function CaseHero({ t, outcomeTitle, backHref }) {
   return (
     <section className={styles.hero} aria-labelledby="case-title" data-component="organisms/CaseHero">
       <div className={`container ${styles.grid}`}>
@@ -26,12 +26,23 @@ export default function CaseHero({ t, backHref }) {
           </h1>
           <p className={styles.lead}>{t.lead}</p>
 
+          <section className={styles.outcome} aria-labelledby="case-outcome">
+            <h2 id="case-outcome" className={styles.outcomeTitle}>
+              {outcomeTitle}
+            </h2>
+            <ul className={styles.outcomeList}>
+              {t.outcome.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
           <dl className={styles.facts} aria-label={t.factsLabel}>
-            {t.facts.map((fact, i) => (
-              <StickyNote key={fact.term} color={colors[i % colors.length]} className={styles.fact}>
+            {t.facts.map((fact) => (
+              <div key={fact.term} className={styles.fact}>
                 <dt>{fact.term}</dt>
                 <dd>{fact.detail}</dd>
-              </StickyNote>
+              </div>
             ))}
           </dl>
         </div>

@@ -1,5 +1,4 @@
 import PhoneFrame from '@/components/atoms/PhoneFrame';
-import Comment from '@/components/molecules/Comment';
 import ScreenGallery from '@/components/molecules/ScreenGallery';
 import Timeline from '@/components/molecules/Timeline';
 import TimelineItem from '@/components/molecules/TimelineItem';
@@ -46,13 +45,34 @@ const blocks = {
     </div>
   ),
 
-  notes: ({ block }) => (
-    <ul className={styles.notes}>
-      {block.items.map((item) => (
-        <Comment key={item.title} initials="MF" title={item.title} text={item.text} />
-      ))}
-    </ul>
-  ),
+  // The first `featured` notes as cards, the rest as a compact list
+  notes: ({ block }) => {
+    const count = block.featured ?? block.items.length;
+    const featured = block.items.slice(0, count);
+    const rest = block.items.slice(count);
+    return (
+      <>
+        <ul className={styles.notes}>
+          {featured.map((item) => (
+            <li key={item.title} className={styles.note}>
+              <h3 className={styles.noteTitle}>{item.title}</h3>
+              <p className={styles.noteText}>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+        {rest.length > 0 && (
+          <ul className={styles.moreNotes}>
+            {rest.map((item) => (
+              <li key={item.title}>
+                <h3 className={styles.moreTitle}>{item.title}</h3>
+                <p className={styles.moreText}>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    );
+  },
 
   phones: ({ block }) => (
     <div className={styles.phones}>

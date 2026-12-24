@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/organisms/Navbar';
 import CaseHero from '@/components/organisms/CaseHero';
-import CaseBlock from '@/components/organisms/CaseBlock';
+import CaseBody from '@/components/organisms/CaseBody';
 import Contact from '@/components/organisms/Contact';
 import { dictionaries, hasLocale } from '@/content';
 
@@ -56,6 +56,10 @@ export default async function CaseStudy({ params }) {
   const { t, study, other } = found;
   const otherStudy = other.caseStudies[slug];
   const project = t.projects.personal.find((p) => p.caseStudy === study.path);
+  // The next project with its own case study, if there's another one
+  const withCase = t.projects.personal.filter((p) => p.caseStudy);
+  const nextProject =
+    withCase.length > 1 ? withCase[(withCase.indexOf(project) + 1) % withCase.length] : null;
   const gallery = project?.screens && {
     title: study.title,
     screens: project.screens,
@@ -73,10 +77,20 @@ export default async function CaseStudy({ params }) {
         switchHref={otherStudy.path}
       />
       <main id={t.ids.content} tabIndex={-1}>
-        <CaseHero t={study} backHref={`${t.path}#${t.ids.projects}`} />
-        {study.sections.map((block) => (
-          <CaseBlock key={block.key} block={block} gallery={gallery} />
-        ))}
+        <CaseHero
+          t={study}
+          outcomeTitle={t.ui.caseStudy.outcome}
+          backHref={`${t.path}#${t.ids.projects}`}
+        />
+        <CaseBody
+          sections={study.sections}
+          gallery={gallery}
+          labels={t.ui.caseStudy}
+          backLabel={study.back}
+          backHref={`${t.path}#${t.ids.projects}`}
+          topHref={`#${t.ids.content}`}
+          next={nextProject && { title: nextProject.title, href: nextProject.caseStudy }}
+        />
       </main>
       <Contact id={t.ids.contact} t={t.contact} />
     </>

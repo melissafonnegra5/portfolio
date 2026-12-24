@@ -1,0 +1,106 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Collapsed list below the hero, up to xl
+.compact {
+  padding: $space-2 $space-5;
+  background: $surface;
+  border-radius: $radius;
+
+  @include contrast {
+    outline: 1.5px solid $ink;
+  }
+
+  @include up($bp-xl) {
+    display: none;
+  }
+
+  .list {
+    padding-bottom: $space-3;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+// Sticky rail beside the sections, from xl up
+.rail {
+  position: sticky;
+  top: $nav-height + 24px;
+  padding-left: $space-4;
+  border-left: 1px solid $line;
+
+  @include down($bp-xl) {
+    display: none;
+  }
+}
+
+.title {
+  margin-bottom: $space-3;
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $ink-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.list {
+  display: grid;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding-block: $space-1;
+  font-size: $text-sm;
+  line-height: 1.3;
+  color: $ink-muted;
+  text-decoration: none;
+
+  @include hover {
+    color: $ink;
+    text-decoration: underline;
+  }
+
+  // The section being read: darker text and a bar over the rail's line
+  &[aria-current] {
+    font-weight: 700;
+    color: $ink;
+
+    .rail &::before {
+      content: '';
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: calc(-1 * #{$space-4} - 1px);
+      width: 3px;
+      background: $select;
+
+      @media (forced-colors: active) {
+        background: Highlight;
+      }
+    }
+  }
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 44px;
+  margin-top: $space-4;
+  font-size: $text-sm;
+  font-weight: 600;
+  text-underline-offset: 4px;
+
+  @include hover {
+    color: $select;
+  }
+}

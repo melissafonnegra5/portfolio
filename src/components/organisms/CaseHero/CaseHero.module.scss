@@ -58,30 +58,77 @@
   max-width: $measure;
   font-size: $text-md;
   line-height: 1.5;
-  margin-bottom: $space-7;
+  margin-bottom: $space-6;
 }
 
+.outcome {
+  max-width: $measure;
+  margin-bottom: $space-6;
+  padding: $space-5;
+  background: $surface;
+  border-left: 3px solid $select;
+  border-radius: $radius;
+
+  @include contrast {
+    outline: 1.5px solid $ink;
+  }
+}
+
+.outcomeTitle {
+  font-size: $text-sm;
+  font-weight: 700;
+  color: $select;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: $space-3;
+}
+
+.outcomeList {
+  display: grid;
+  gap: $space-2;
+
+  li {
+    position: relative;
+    padding-left: $space-6;
+    font-weight: 500;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: $select;
+    }
+  }
+}
+
+// Quick facts: flat and aligned, each term over its detail
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-5;
+  gap: $space-4 $space-6;
+  max-width: $measure;
 
   @include down($bp-sm) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-// FigJam notes stuck at slightly different angles, as in About
 .fact {
-  transform: rotate(var(--tilt, 0deg));
-
-  &:nth-child(1) { --tilt: -1.5deg; }
-  &:nth-child(2) { --tilt: 1deg; }
-  &:nth-child(3) { --tilt: 1deg; }
-  &:nth-child(4) { --tilt: -1deg; }
+  padding-top: $space-3;
+  border-top: 1px solid $line;
 
   dt {
+    font-size: $text-sm;
     font-weight: 700;
+    color: $ink-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  dd {
+    margin-top: $space-1;
+    line-height: 1.45;
   }
 }
 
