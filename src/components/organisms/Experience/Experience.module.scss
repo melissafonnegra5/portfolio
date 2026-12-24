@@ -12,6 +12,14 @@
   }
 }
 
+// Next to the longer work column, education stays in view while it scrolls
+.group:last-child {
+  @include up($bp-lg) {
+    position: sticky;
+    top: calc(#{$nav-height} + #{$space-6});
+  }
+}
+
 .groupTitle {
   font-size: $text-lg;
   font-weight: 700;

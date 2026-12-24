@@ -96,3 +96,52 @@
     }
   }
 }
+
+// "See more" below the list; the rest of the highlights open under it
+.more {
+  max-width: $measure;
+
+  .highlights {
+    margin-top: $space-2;
+  }
+}
+
+.moreToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  min-height: 44px;
+  margin-top: $space-2;
+  font-weight: 600;
+  color: $select;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  [open] > &::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+}
+
+.openLabel,
+[open] > .moreToggle .closedLabel {
+  display: none;
+}
+
+[open] > .moreToggle .openLabel {
+  display: inline;
+}

@@ -18,7 +18,11 @@ export default function Experience({ t, id }) {
             <h3 className={styles.groupTitle}>{group.title}</h3>
             <Timeline className={styles.timeline}>
               {group.items.map((item) => (
-                <TimelineItem key={item.id} item={item} />
+                <TimelineItem
+                  key={item.id}
+                  item={item}
+                  labels={{ more: t.more, less: t.less }}
+                />
               ))}
             </Timeline>
           </div>
