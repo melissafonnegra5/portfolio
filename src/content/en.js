@@ -232,56 +232,81 @@ const en = {
         caseStudy: '/en/projects/melibar',
         title: 'Melibar',
         description:
-          'A web app I designed and built to run my small liquor business, replacing a spreadsheet full of errors. I log a sale from my phone in seconds; stock, average cost and profit are calculated automatically, and the app suggests prices by category. It also tracks customer tabs, orders, monthly metrics and Excel backups. It sits behind a login, so these screenshots use sample data. The interface is in Spanish.',
-        tags: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'PWA', 'SASS', 'Vitest'],
+          'A web app I designed and built to run my small liquor business, replacing a spreadsheet full of errors. I log a sale from my phone in seconds; stock, average cost and profit are calculated automatically, and the app suggests prices by category. A purchase is logged from a photo of the receipt, which Gemini AI reads and I review. It also tracks customers and deliveries, multi-product orders, a shopping list that builds itself, customer tabs, monthly metrics and Excel backups. It sits behind a login, so these screenshots use sample data. The interface is in Spanish.',
+        tags: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Gemini API', 'PWA', 'SASS', 'Vitest'],
         github: null,
         demo: null,
         status: null,
         screens: [
           {
-            src: '/projects/melibar/login.webp',
+            src: '/projects/melibar/v2/login.webp',
             caption: 'Sign in',
             alt: 'Melibar sign-in screen with the brand seal, email and password fields and the sign-in button.',
           },
           {
-            src: '/projects/melibar/home.webp',
+            src: '/projects/melibar/v2/home.webp',
             caption: 'Home',
-            alt: 'Home screen with sale and purchase buttons, monthly sales, profit, bottles sold and a list of upcoming orders and low-stock products.',
+            alt: 'Home screen with sale and purchase buttons, monthly sales, profit and a list of what needs attention: upcoming orders, the shopping list and products that are out or running low.',
           },
           {
-            src: '/projects/melibar/sale.webp',
+            src: '/projects/melibar/v2/sale.webp',
             caption: 'New sale',
             alt: 'New sale form with a tequila selected, its stock, quantity, the recommended price picked from minimum, recommended and maximum, and a mobile wallet as payment method.',
           },
           {
-            src: '/projects/melibar/products.webp',
+            src: '/projects/melibar/v2/invoice-read.webp',
+            caption: 'Purchase from a receipt',
+            alt: 'New purchase after reading the receipt photo: supplier, date and payment method filled in, and each receipt line, such as AGUARD SIERRA 750, matched to a catalog product with its quantity and cost.',
+          },
+          {
+            src: '/projects/melibar/v2/invoice.webp',
+            caption: 'Saved receipt',
+            alt: 'Saved receipt with the photo, the supplier, the date and the three products bought with their unit cost and total.',
+          },
+          {
+            src: '/projects/melibar/v2/products.webp',
             caption: 'Products',
-            alt: 'Product list filterable by category, with average cost, minimum and recommended price and a green, yellow or red stock badge.',
+            alt: 'Product list with In stock and By order tabs, category filters, average cost, minimum and recommended price and a green, yellow or red stock badge.',
           },
           {
-            src: '/projects/melibar/new-product.webp',
+            src: '/projects/melibar/v2/new-product.webp',
             caption: 'New product',
-            alt: 'New product form: once the cost is typed, the app suggests minimum, recommended and maximum prices from the category.',
+            alt: 'New product form: once the cost is typed, the app suggests minimum, recommended and maximum prices from the category. A checkbox marks it as sold by order only.',
           },
           {
-            src: '/projects/melibar/movements.webp',
+            src: '/projects/melibar/v2/movements.webp',
             caption: 'Movements',
-            alt: 'Movement history with tab and order totals, filters by type, month and product, and sales marked as owed.',
+            alt: 'Movement history with tab, customer and order totals, filters by type, month and product, and purchases and sales with their customer and delivery.',
           },
           {
-            src: '/projects/melibar/debts.webp',
+            src: '/projects/melibar/v2/customers.webp',
+            caption: 'Customers',
+            alt: 'Customer list sorted by how often they buy, with each one’s number of purchases, total spent and last purchase date.',
+          },
+          {
+            src: '/projects/melibar/v2/customer.webp',
+            caption: 'Customer page',
+            alt: 'A customer’s page with total spent, how often she buys and what she buys most, and her history with the delivery address and buttons to send it to the courier and open it in Maps.',
+          },
+          {
+            src: '/projects/melibar/v2/debts.webp',
             caption: 'Customer tabs',
             alt: 'Customer tabs: total owed and a list of customers with what they owe, since when, and a button to mark it paid.',
           },
           {
-            src: '/projects/melibar/orders.webp',
+            src: '/projects/melibar/v2/orders.webp',
             caption: 'Orders',
-            alt: 'Active orders with customer, product, due date, agreed price and buttons to mark them sourced, delivered or cancelled.',
+            alt: 'Active orders by customer, each with several products, due date, total, advance payment and buttons to mark it sourced, deliver it or cancel it.',
           },
           {
-            src: '/projects/melibar/metrics.webp',
+            src: '/projects/melibar/v2/shopping-list.webp',
+            caption: 'Shopping list',
+            alt: 'Shopping list built automatically from what orders still need and what ran out, with the customer who asked for it, editable quantities and buttons to share it and save the purchase.',
+          },
+          {
+            src: '/projects/melibar/v2/metrics.webp',
             caption: 'Metrics',
-            alt: 'Monthly metrics: sales, cost of goods sold, profit and margin, units and losses, and a chart of sales by month.',
+            alt: 'Monthly metrics: sales, cost of goods sold, deliveries, profit and margin, units, losses and advances received, and a chart of sales by month.',
           },
         ],
       },
@@ -346,13 +371,13 @@ const en = {
       meta: {
         title: 'Melibar · Case study | Melissa Fonnegra',
         description:
-          'How I designed and built Melibar, the app I use to track inventory, sales and customer tabs for my small liquor business: from an error-prone spreadsheet to a PWA with Next.js and Supabase.',
+          'How I designed and built Melibar, the app I use to track inventory, sales, orders and customers for my small liquor business: from an error-prone spreadsheet to a PWA with Next.js, Supabase and AI receipt reading.',
       },
       back: 'Back to projects',
       eyebrow: 'Case study · Personal project',
       title: 'Melibar',
       lead:
-        'The web app I use to run my small liquor business. It replaced a spreadsheet that was already giving wrong numbers, and today I use it every day on my phone to log purchases, sales and orders.',
+        'The web app I use to run my small liquor business. It replaced a spreadsheet that was already giving wrong numbers, and today I use it every day on my phone to log sales, orders and deliveries, and to enter purchases just by taking a photo of the receipt.',
       factsLabel: 'Project facts',
       facts: [
         {
@@ -361,11 +386,11 @@ const en = {
         },
         {
           term: 'Timeline',
-          detail: 'Three weeks, between November and December 2026.',
+          detail: 'One month, between November and December 2026, and it keeps growing with use.',
         },
         {
           term: 'Stack',
-          detail: 'Next.js, React, SASS, Supabase (PostgreSQL) and Vercel.',
+          detail: 'Next.js, React, SASS, Supabase (PostgreSQL), the Gemini API and Vercel.',
         },
         {
           term: 'Status',
@@ -374,12 +399,12 @@ const en = {
       ],
       cover: [
         {
-          src: '/projects/melibar/home-dark.webp',
+          src: '/projects/melibar/v2/home-dark.webp',
           alt:
             'Melibar home screen in the dark theme: sale and purchase buttons, monthly sales and order and stock alerts.',
         },
         {
-          src: '/projects/melibar/home.webp',
+          src: '/projects/melibar/v2/home.webp',
           alt: 'The same home screen in the cream light theme.',
         },
       ],
@@ -414,6 +439,8 @@ const en = {
                 'Stock, average cost and profit always calculated and always right.',
                 'Monthly metrics that can be compared.',
                 'See and settle customer tabs.',
+                'Log a whole purchase from a photo of the receipt.',
+                'Organize orders and deliveries by customer.',
               ],
             },
             {
@@ -423,6 +450,7 @@ const en = {
                 'The numbers didn’t match what I know I have.',
                 'Data got lost.',
                 'Someone else could see my data.',
+                'The AI saved something I hadn’t reviewed.',
               ],
             },
           ],
@@ -446,9 +474,9 @@ const en = {
                 'Stock, cost and profit are never stored: they’re calculated from the movements. If I fix an old purchase, the profit of later sales updates on its own.',
             },
             {
-              title: 'One sale, one product',
+              title: 'Short sales, complete orders and purchases',
               text:
-                'I almost always sell a single product. When there are several, I log them separately, which keeps the form short and fast.',
+                'A sale is still a single product, so the form stays short and fast. Orders and purchases do carry several: an order groups what one customer asks for, and a purchase is the whole receipt.',
             },
             {
               title: 'Suggested prices',
@@ -459,6 +487,21 @@ const en = {
               title: 'Row-level security',
               text:
                 'Every table has Row Level Security policies: the database only returns and accepts the signed-in user’s data.',
+            },
+            {
+              title: 'The AI proposes, I decide',
+              text:
+                'Gemini reads the receipt photo and answers in JSON that follows a schema, and the server checks every line against my catalog before showing it. The result is a draft: nothing is saved until I review it. The API key lives only on the server.',
+            },
+            {
+              title: 'Never delete data',
+              text:
+                'Database changes only add tables and columns. Before publishing one, I back up the real data and compare the row counts afterwards to confirm nothing was lost.',
+            },
+            {
+              title: 'Fast on the phone',
+              text:
+                'The session is verified from the token’s signature, without a round trip to the auth server; navigation inside the app skips the server, and after a save there is a single background reload.',
             },
             {
               title: 'Installable, not an app store app',
@@ -478,12 +521,12 @@ const en = {
           ],
           images: [
             {
-              src: '/projects/melibar/login-dark.webp',
+              src: '/projects/melibar/v2/login-dark.webp',
               alt:
                 'Sign-in screen in the dark theme, with the brand seal in cream on a near-black background.',
             },
             {
-              src: '/projects/melibar/sale-dark.webp',
+              src: '/projects/melibar/v2/sale-dark.webp',
               alt:
                 'New sale form in the dark theme, with the recommended price and payment method selected.',
             },
@@ -521,6 +564,18 @@ const en = {
               summary:
                 'After using it on my iPhone I listed what got in the way: typing quantities by hand, seeing only in-stock products when selling, suppliers in a list and a more readable Excel backup.',
             },
+            {
+              period: 'December 23',
+              role: 'Customers, orders and shopping list',
+              summary:
+                'Customers with addresses, history and metrics, and delivery sales with the courier message ready to send. Orders with several products and advance payments, and a shopping list that builds itself from what is missing.',
+            },
+            {
+              period: 'December 24',
+              role: 'AI receipts',
+              summary:
+                'A purchase became the whole receipt: I take the photo, Gemini reads it and I confirm. Products I only sell by order got their own list, and saving got faster.',
+            },
           ],
         },
         {
@@ -530,16 +585,16 @@ const en = {
           type: 'stats',
           stats: [
             {
-              value: '162',
+              value: '449',
               label: 'automated tests',
             },
             {
-              value: '50',
+              value: '100',
               label: 'commits',
             },
             {
-              value: '3',
-              label: 'weeks',
+              value: '1',
+              label: 'month',
             },
             {
               value: '$0',
@@ -547,7 +602,7 @@ const en = {
             },
           ],
           paragraphs: [
-            'Tests cover the calculation rules, the forms and the import. Before using it, I compared the app’s totals with the spreadsheet’s to confirm they matched, and the Excel export works as my backup.',
+            'Tests cover the calculation rules, the forms, the import and the database security policies. Before using it, I compared the app’s totals with the spreadsheet’s to confirm they matched. Every delivery goes through a code review by a separate AI agent, and the Excel export works as my backup.',
           ],
         },
         {
@@ -565,8 +620,7 @@ const en = {
           type: 'text',
           paragraphs: [],
           list: [
-            'Customers with addresses, to organize deliveries.',
-            'A shopping list built from the orders.',
+            'Fine-tune receipt reading with more real receipts.',
             'Someday, an online store on top of the same inventory.',
           ],
         },

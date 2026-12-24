@@ -232,56 +232,81 @@ const es = {
         caseStudy: '/proyectos/melibar',
         title: 'Melibar',
         description:
-          'App web que diseñé y desarrollé para llevar mi emprendimiento de licores, en reemplazo de un Excel con errores. Registro una venta en segundos desde el celular; el stock, el costo promedio y la ganancia se calculan solos, y la app sugiere precios por categoría. También lleva fiados, encargos, métricas por mes y respaldo en Excel. Como tiene login, estas capturas usan datos de ejemplo.',
-        tags: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'PWA', 'SASS', 'Vitest'],
+          'App web que diseñé y desarrollé para llevar mi emprendimiento de licores, en reemplazo de un Excel con errores. Registro una venta en segundos desde el celular; el stock, el costo promedio y la ganancia se calculan solos, y la app sugiere precios por categoría. Una compra se registra con la foto de la factura, que lee la IA de Gemini y yo reviso. También lleva clientes y domicilios, encargos de varios productos, una lista de compras que se arma sola, fiados, métricas por mes y respaldo en Excel. Como tiene login, estas capturas usan datos de ejemplo.',
+        tags: ['Next.js', 'React', 'Supabase', 'PostgreSQL', 'Gemini API', 'PWA', 'SASS', 'Vitest'],
         github: null,
         demo: null,
         status: null,
         screens: [
           {
-            src: '/projects/melibar/login.webp',
+            src: '/projects/melibar/v2/login.webp',
             caption: 'Inicio de sesión',
             alt: 'Pantalla de inicio de sesión de Melibar con el sello de la marca, campos de correo y contraseña y el botón Entrar.',
           },
           {
-            src: '/projects/melibar/home.webp',
+            src: '/projects/melibar/v2/home.webp',
             caption: 'Inicio',
-            alt: 'Inicio con botones de venta y compra, ventas del mes, ganancia, botellas vendidas y una lista de encargos próximos y productos con poco stock.',
+            alt: 'Inicio con botones de venta y compra, ventas del mes, ganancia y una lista de lo que requiere atención: encargos próximos, la lista de compras y productos agotados o con poco stock.',
           },
           {
-            src: '/projects/melibar/sale.webp',
+            src: '/projects/melibar/v2/sale.webp',
             caption: 'Nueva venta',
             alt: 'Formulario de nueva venta con un tequila elegido, su stock, cantidad, precio recomendado seleccionado entre mínimo, recomendado y máximo, y Nequi como medio de pago.',
           },
           {
-            src: '/projects/melibar/products.webp',
+            src: '/projects/melibar/v2/invoice-read.webp',
+            caption: 'Compra con factura',
+            alt: 'Nueva compra después de leer la foto de la factura: proveedor, fecha y medio de pago llenos, y cada línea del tiquete, como AGUARD SIERRA 750, emparejada con un producto del catálogo, su cantidad y su costo.',
+          },
+          {
+            src: '/projects/melibar/v2/invoice.webp',
+            caption: 'Factura guardada',
+            alt: 'Factura guardada con la foto del tiquete, el proveedor, la fecha y los tres productos comprados con su costo por unidad y su total.',
+          },
+          {
+            src: '/projects/melibar/v2/products.webp',
             caption: 'Productos',
-            alt: 'Lista de productos filtrable por categoría, con costo promedio, precio mínimo y recomendado y una etiqueta de stock en verde, amarillo o rojo.',
+            alt: 'Lista de productos con pestañas En stock y Por encargo, filtros por categoría, costo promedio, precio mínimo y recomendado y una etiqueta de stock en verde, amarillo o rojo.',
           },
           {
-            src: '/projects/melibar/new-product.webp',
+            src: '/projects/melibar/v2/new-product.webp',
             caption: 'Nuevo producto',
-            alt: 'Formulario de nuevo producto: al escribir el costo, la app sugiere el precio mínimo, recomendado y máximo según la categoría.',
+            alt: 'Formulario de nuevo producto: al escribir el costo, la app sugiere el precio mínimo, recomendado y máximo según la categoría. Tiene una casilla para marcarlo como solo por encargo.',
           },
           {
-            src: '/projects/melibar/movements.webp',
+            src: '/projects/melibar/v2/movements.webp',
             caption: 'Movimientos',
-            alt: 'Historial de movimientos con totales de fiados y encargos, filtros por tipo, mes y producto, y ventas marcadas como Debe.',
+            alt: 'Historial de movimientos con totales de fiados, clientes y encargos, filtros por tipo, mes y producto, y compras y ventas con su cliente y domicilio.',
           },
           {
-            src: '/projects/melibar/debts.webp',
+            src: '/projects/melibar/v2/customers.webp',
+            caption: 'Clientes',
+            alt: 'Lista de clientes ordenada por recurrencia, con cuántas compras lleva cada uno, cuánto ha comprado y la fecha de su última compra.',
+          },
+          {
+            src: '/projects/melibar/v2/customer.webp',
+            caption: 'Ficha de cliente',
+            alt: 'Ficha de una clienta con total comprado, cada cuánto compra y qué compra más, y su historial con la dirección de entrega y botones para enviar al domiciliario y abrir en Maps.',
+          },
+          {
+            src: '/projects/melibar/v2/debts.webp',
             caption: 'Fiados',
             alt: 'Fiados: total por cobrar y lista de clientes con lo que deben, desde cuándo y un botón para marcar pagado.',
           },
           {
-            src: '/projects/melibar/orders.webp',
+            src: '/projects/melibar/v2/orders.webp',
             caption: 'Encargos',
-            alt: 'Encargos activos con cliente, producto, fecha de entrega, precio acordado y botones para marcarlos conseguidos, entregados o cancelarlos.',
+            alt: 'Encargos activos por cliente, cada uno con varios productos, fecha de entrega, total, anticipo y botones para marcarlo conseguido, entregarlo o cancelarlo.',
           },
           {
-            src: '/projects/melibar/metrics.webp',
+            src: '/projects/melibar/v2/shopping-list.webp',
+            caption: 'Lista de compras',
+            alt: 'Lista de compras armada sola con lo que falta para los encargos y lo agotado, con la clienta que lo pidió, cantidades editables y botones para compartirla y guardar la compra.',
+          },
+          {
+            src: '/projects/melibar/v2/metrics.webp',
             caption: 'Métricas',
-            alt: 'Métricas del mes: ventas, costo de lo vendido, ganancia y margen, unidades y pérdidas, y una gráfica de ventas por mes.',
+            alt: 'Métricas del mes: ventas, costo de lo vendido, domicilios, ganancia y margen, unidades, pérdidas y anticipos recibidos, y una gráfica de ventas por mes.',
           },
         ],
       },
@@ -346,13 +371,13 @@ const es = {
       meta: {
         title: 'Melibar · Caso de estudio | Melissa Fonnegra',
         description:
-          'Cómo diseñé y construí Melibar, la app con la que llevo el inventario, las ventas y los fiados de mi emprendimiento de licores: de un Excel con errores a una PWA con Next.js y Supabase.',
+          'Cómo diseñé y construí Melibar, la app con la que llevo el inventario, las ventas, los encargos y los clientes de mi emprendimiento de licores: de un Excel con errores a una PWA con Next.js, Supabase y lectura de facturas con IA.',
       },
       back: 'Volver a proyectos',
       eyebrow: 'Caso de estudio · Proyecto personal',
       title: 'Melibar',
       lead:
-        'La app web con la que llevo mi emprendimiento de licores. Reemplazó un Excel que ya daba números equivocados, y hoy la uso todos los días desde el celular para registrar compras, ventas y encargos.',
+        'La app web con la que llevo mi emprendimiento de licores. Reemplazó un Excel que ya daba números equivocados, y hoy la uso todos los días desde el celular para registrar ventas, encargos y domicilios, y para cargar las compras con solo tomarle una foto a la factura.',
       factsLabel: 'Datos del proyecto',
       facts: [
         {
@@ -361,11 +386,11 @@ const es = {
         },
         {
           term: 'Tiempo',
-          detail: 'Tres semanas, entre noviembre y diciembre de 2026.',
+          detail: 'Un mes, entre noviembre y diciembre de 2026, y sigue creciendo con el uso.',
         },
         {
           term: 'Stack',
-          detail: 'Next.js, React, SASS, Supabase (PostgreSQL) y Vercel.',
+          detail: 'Next.js, React, SASS, Supabase (PostgreSQL), la API de Gemini y Vercel.',
         },
         {
           term: 'Estado',
@@ -374,12 +399,12 @@ const es = {
       ],
       cover: [
         {
-          src: '/projects/melibar/home-dark.webp',
+          src: '/projects/melibar/v2/home-dark.webp',
           alt:
             'Inicio de Melibar en tema oscuro: botones de venta y compra, ventas del mes y alertas de encargos y stock.',
         },
         {
-          src: '/projects/melibar/home.webp',
+          src: '/projects/melibar/v2/home.webp',
           alt: 'La misma pantalla de inicio en tema claro, en tono crema.',
         },
       ],
@@ -414,6 +439,8 @@ const es = {
                 'Stock, costo promedio y ganancia siempre calculados y siempre correctos.',
                 'Métricas por mes que se puedan comparar.',
                 'Ver y saldar los fiados.',
+                'Registrar una compra completa a partir de la foto de la factura.',
+                'Organizar los encargos y los domicilios por cliente.',
               ],
             },
             {
@@ -423,6 +450,7 @@ const es = {
                 'Los números no cuadraran con lo que sé que tengo.',
                 'Se perdieran datos.',
                 'Alguien más pudiera ver mis datos.',
+                'La IA guardara algo que yo no revisé.',
               ],
             },
           ],
@@ -446,9 +474,9 @@ const es = {
                 'El stock, el costo y la ganancia nunca se guardan: se calculan a partir de los movimientos. Si corrijo una compra vieja, las ganancias de las ventas posteriores se corrigen solas.',
             },
             {
-              title: 'Una venta, un producto',
+              title: 'Ventas cortas, encargos y compras completos',
               text:
-                'Casi siempre vendo un solo producto. Cuando son varios, los registro por separado; así el formulario es corto y rápido.',
+                'Una venta sigue siendo de un solo producto, para que el formulario sea corto y rápido. Los encargos y las compras sí llevan varios: un encargo agrupa lo que pide un cliente, y una compra es la factura entera.',
             },
             {
               title: 'Precios sugeridos',
@@ -459,6 +487,21 @@ const es = {
               title: 'Seguridad por fila',
               text:
                 'Cada tabla tiene políticas de Row Level Security: la base de datos solo entrega y acepta los datos de quien inició sesión.',
+            },
+            {
+              title: 'La IA propone, yo decido',
+              text:
+                'Gemini lee la foto de la factura con una respuesta en JSON que sigue un esquema, y el servidor valida cada línea contra mi catálogo antes de mostrarla. El resultado es un borrador: nada se guarda hasta que lo reviso. La clave de la API vive solo en el servidor.',
+            },
+            {
+              title: 'Nunca borrar datos',
+              text:
+                'Los cambios a la base de datos solo agregan tablas y columnas. Antes de publicar uno, hago una copia de los datos reales y después comparo los conteos para confirmar que no se perdió nada.',
+            },
+            {
+              title: 'Rápida en el celular',
+              text:
+                'La sesión se verifica con la firma del token, sin preguntarle al servidor de autenticación; la navegación dentro de la app no pasa por el servidor, y después de guardar hay una sola recarga en segundo plano.',
             },
             {
               title: 'App instalable, no de tienda',
@@ -478,12 +521,12 @@ const es = {
           ],
           images: [
             {
-              src: '/projects/melibar/login-dark.webp',
+              src: '/projects/melibar/v2/login-dark.webp',
               alt:
                 'Inicio de sesión en tema oscuro, con el sello de la marca en crema sobre fondo casi negro.',
             },
             {
-              src: '/projects/melibar/sale-dark.webp',
+              src: '/projects/melibar/v2/sale-dark.webp',
               alt:
                 'Formulario de nueva venta en tema oscuro, con el precio recomendado y el medio de pago seleccionados.',
             },
@@ -521,6 +564,18 @@ const es = {
               summary:
                 'Después de usarla en el iPhone hice una lista de lo que estorbaba: escribir la cantidad a mano, ver solo productos con stock al vender, proveedores en una lista y un Excel de respaldo más legible.',
             },
+            {
+              period: '23 de diciembre',
+              role: 'Clientes, encargos y lista de compras',
+              summary:
+                'Clientes con direcciones, historial y métricas, y ventas a domicilio con el mensaje listo para el domiciliario. Encargos de varios productos con anticipo, y una lista de compras que se arma sola con lo que falta.',
+            },
+            {
+              period: '24 de diciembre',
+              role: 'Facturas con IA',
+              summary:
+                'La compra pasó a ser la factura completa: tomo la foto, Gemini la lee y yo confirmo. Los productos que solo vendo por encargo quedaron en una lista aparte, y los guardados se volvieron más rápidos.',
+            },
           ],
         },
         {
@@ -530,16 +585,16 @@ const es = {
           type: 'stats',
           stats: [
             {
-              value: '162',
+              value: '449',
               label: 'pruebas automatizadas',
             },
             {
-              value: '50',
+              value: '100',
               label: 'commits',
             },
             {
-              value: '3',
-              label: 'semanas',
+              value: '1',
+              label: 'mes',
             },
             {
               value: '$0',
@@ -547,7 +602,7 @@ const es = {
             },
           ],
           paragraphs: [
-            'Las pruebas cubren las reglas de cálculo, los formularios y la importación. Antes de empezar a usarla comparé los totales de la app con los del Excel para confirmar que cuadraban, y la exportación a Excel me sirve de respaldo.',
+            'Las pruebas cubren las reglas de cálculo, los formularios, la importación y las políticas de seguridad de la base de datos. Antes de empezar a usarla comparé los totales de la app con los del Excel para confirmar que cuadraban. Cada entrega pasa por una revisión de código con un agente de IA aparte, y la exportación a Excel me sirve de respaldo.',
           ],
         },
         {
@@ -564,8 +619,7 @@ const es = {
           type: 'text',
           paragraphs: [],
           list: [
-            'Clientes con dirección, para organizar los domicilios.',
-            'Una lista de compras a partir de los encargos.',
+            'Afinar la lectura de facturas con más tiquetes reales.',
             'Algún día, una tienda en línea sobre el mismo inventario.',
           ],
         },
