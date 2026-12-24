@@ -6,6 +6,13 @@
   height: 100%;
 }
 
+.sector {
+  margin-bottom: $space-1;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $select;
+}
+
 .name {
   font-size: $text-base;
   font-weight: 700;

@@ -6,6 +6,18 @@
   flex-wrap: wrap;
   gap: $space-2;
   margin-bottom: $space-6;
+
+  // On phones, one row that scrolls sideways instead of three lines
+  @include down($bp-sm) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    // Room for the focus ring inside the scrolling row
+    padding: 5px;
+    margin: -5px -5px $space-5;
+    scrollbar-width: thin;
+    scrollbar-color: $line transparent;
+  }
 }
 
 // Anchor for the "You" cursor: the arrow points at the last filter
@@ -24,6 +36,8 @@
   @include down($bp-sm) {
     display: none;
   }
+
+  @include inspect-only;
 }
 
 @keyframes nudge-in {
@@ -42,6 +56,8 @@
 }
 
 .filter {
+  flex-shrink: 0;
+  white-space: nowrap;
   min-height: 44px;
   padding: $space-2 $space-4;
   font-size: $text-sm;

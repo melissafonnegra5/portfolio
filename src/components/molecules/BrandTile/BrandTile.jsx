@@ -5,7 +5,7 @@ import styles from './BrandTile.module.scss';
 
 /**
  * @param {{
- *   brand: { name: string, type: string, url?: string },
+ *   brand: { name: string, type: string, url?: string, sectorLabel?: string },
  *   labels: { site: string, siteSr: string },
  * }} props
  */
@@ -13,6 +13,7 @@ export default function BrandTile({ brand, labels }) {
   return (
     <Frame as="li" data-component="molecules/BrandTile">
       <div className={styles.tile}>
+        {brand.sectorLabel && <p className={styles.sector}>{brand.sectorLabel}</p>}
         <h4 className={styles.name}>{brand.name}</h4>
         <p className={styles.type}>{brand.type}</p>
         {brand.url && (
