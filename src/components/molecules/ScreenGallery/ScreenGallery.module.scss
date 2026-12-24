@@ -5,8 +5,37 @@
   min-width: 0;
 }
 
-// Scrolls sideways; the next screen peeks in to hint that there's more
+// Which screens are in view, and buttons to page through them
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  margin-bottom: $space-2;
+}
+
+.range {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $ink-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.pager {
+  display: flex;
+  gap: $space-2;
+
+  .arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+// Scrolls sideways; the next screen peeks in, and the edges fade where
+// there's more to see
 .strip {
+  --fade: 2.5rem;
+
   display: flex;
   gap: $space-4;
   overflow-x: auto;
@@ -15,6 +44,39 @@
   padding: $space-2 $space-1 $space-4;
   scrollbar-width: thin;
   scrollbar-color: $line transparent;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade),
+    #000 calc(100% - var(--fade)),
+    transparent
+  );
+
+  &[data-start] {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+  }
+
+  &[data-end] {
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+  }
+
+  &[data-start][data-end] {
+    mask-image: none;
+  }
+
+  // The fade would hide the focus ring of the screen at the edge, and
+  // high contrast drops decorative effects
+  &:focus-within {
+    mask-image: none;
+  }
+
+  @include contrast {
+    mask-image: none;
+  }
+
+  @media (forced-colors: active) {
+    mask-image: none;
+  }
 }
 
 // Positioned so the button's visually hidden label stays inside the
@@ -56,8 +118,10 @@
   width: 100%;
 }
 
+// As tall as the screen allows (about 85% of it on a desktop), minus the
+// bar above
 .large {
-  width: min(340px, 64vw);
+  width: min(calc((100dvh - 9rem) * 780 / 1688), 68vw, 460px);
 }
 
 .caption {
@@ -77,7 +141,7 @@
   border: 0;
 
   &::backdrop {
-    background: rgb(0 0 0 / 0.7);
+    background: rgb(0 0 0 / 0.85);
   }
 }
 
@@ -88,7 +152,7 @@
   justify-content: center;
   gap: $space-4;
   min-height: 100%;
-  padding: $space-5 $gutter-mobile;
+  padding: $space-4 $gutter-mobile;
   pointer-events: none;
 
   > * {
@@ -108,8 +172,18 @@
 }
 
 .count {
-  font-family: $font-mono;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 $space-3;
+  font-weight: 600;
+}
+
+.countNumber {
   font-size: $text-sm;
+  font-weight: 400;
+  color: $ink-muted;
+  font-variant-numeric: tabular-nums;
 }
 
 .stage {
